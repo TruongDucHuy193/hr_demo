@@ -1,0 +1,1925 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppsCyclone HRM — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Apps Cyclone brand */
+  --ac-teal:#009CA8;
+  --ac-teal-600:#00838E;
+  --ac-teal-050:#E6F6F7;
+  --ac-dark:#08262B;
+  --ac-dark-2:#0D3339;
+  --ac-cyan:#22D3EE;
+
+  --bg:#F3F7F8;
+  --card:#FFFFFF;
+  --ink:#0F1F23;
+  --ink-2:#4A6067;
+  --ink-3:#8AA0A7;
+  --line:#E4EBED;
+
+  --green:#12B76A;
+  --red:#F04438;
+  --amber:#F79009;
+  --violet:#7A5AF8;
+  --blue:#2E90FA;
+
+  --r:14px;
+  --shadow:0 1px 2px rgba(8,38,43,.06), 0 8px 24px -12px rgba(8,38,43,.18);
+  --shadow-lg:0 12px 40px -12px rgba(8,38,43,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  background:linear-gradient(100deg,var(--ac-dark) 0%,#0A2E34 45%,#0C3A41 100%);
+  color:#fff; height:60px; display:flex; align-items:center; gap:20px;
+  padding:0 22px; position:sticky; top:0; z-index:50;
+}
+.topbar::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.brand{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+.brand-mark{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--ac-teal),#00C4B4);
+  box-shadow:0 4px 14px rgba(0,156,168,.45);
+}
+.brand-mark svg{width:17px;height:17px}
+.brand-name{font-weight:800;letter-spacing:.5px;font-size:15px}
+.brand-name span{font-weight:300;opacity:.75}
+.brand-div{width:1px;height:24px;background:rgba(255,255,255,.16);position:relative;z-index:1}
+.brand-app{font-size:13.5px;font-weight:500;opacity:.9;position:relative;z-index:1}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.tb-icon{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,255,255,.08);transition:.15s;position:relative;
+}
+.tb-icon:hover{background:rgba(255,255,255,.16)}
+.tb-icon svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.7}
+.tb-dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#FF5C5C;border:2px solid var(--ac-dark)}
+.avatar{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#00C4B4,var(--ac-teal));font-weight:700;font-size:12.5px;
+}
+
+/* ============ SCREEN SWITCH ============ */
+.screen{display:none;animation:fade .32s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ SCREEN 1: LAUNCHER ============ */
+.launcher{max-width:1200px;margin:0 auto;padding:28px 24px 20px;position:relative;z-index:2}
+.foot{max-width:1200px;margin:0 auto;padding:0 24px 44px;display:flex;align-items:center;gap:10px;
+  font-size:12px;color:var(--ink-3)}
+.foot b{color:var(--ink-2);font-weight:600}
+.foot-sep{width:4px;height:4px;border-radius:50%;background:var(--ink-3);opacity:.5}
+.panel{
+  background:var(--card);border-radius:18px;padding:26px 26px 30px;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.panel-title{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.panel-sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.chip{
+  font-size:11.5px;font-weight:600;color:var(--ac-teal);background:var(--ac-teal-050);
+  padding:6px 12px;border-radius:999px;
+}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mod{
+  display:flex;align-items:flex-start;gap:12px;padding:15px 14px;
+  border:1px solid var(--line);border-radius:var(--r);background:#fff;
+  transition:.18s cubic-bezier(.4,0,.2,1);position:relative;text-align:left;width:100%;
+}
+.mod:hover{border-color:rgba(0,156,168,.45);box-shadow:0 10px 26px -14px rgba(0,156,168,.5);transform:translateY(-3px)}
+.mod-ico{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;color:#fff;
+}
+.mod-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mod-txt{min-width:0;padding-right:14px}
+.mod-name{font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod-desc{font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod-on{position:absolute;top:11px;right:11px;width:15px;height:15px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.mod-on svg{width:9px;height:9px;stroke:#fff;stroke-width:3;fill:none}
+.mod-cta{
+  position:absolute;inset:auto 14px 14px auto;font-size:11px;font-weight:600;color:var(--ac-teal);
+  opacity:0;transition:.18s;
+}
+.mod:hover .mod-cta{opacity:1}
+
+.g-blue{background:linear-gradient(135deg,#2E90FA,#1570EF)}
+.g-teal{background:linear-gradient(135deg,#00C4B4,#009CA8)}
+.g-violet{background:linear-gradient(135deg,#9B8AFB,#7A5AF8)}
+.g-sky{background:linear-gradient(135deg,#36BFFA,#0BA5EC)}
+.g-pink{background:linear-gradient(135deg,#F670C7,#EE46BC)}
+.g-orange{background:linear-gradient(135deg,#FDB022,#F79009)}
+.g-green{background:linear-gradient(135deg,#32D583,#12B76A)}
+.g-indigo{background:linear-gradient(135deg,#8098F9,#6172F3)}
+.g-red{background:linear-gradient(135deg,#FF8A80,#F04438)}
+.g-lime{background:linear-gradient(135deg,#A6EF67,#66C61C)}
+
+/* ============ SCREEN 2: DASHBOARD SHELL ============ */
+.app{display:grid;grid-template-columns:224px 1fr;min-height:calc(100vh - 60px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.back-btn{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-2);
+  padding:8px 10px;border-radius:9px;width:100%;margin-bottom:14px;transition:.15s;
+}
+.back-btn:hover{background:var(--bg);color:var(--ink)}
+.back-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.side-label{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink-3);padding:0 10px;margin:6px 0 8px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;
+  font-size:13px;font-weight:500;color:var(--ink-2);transition:.15s;width:100%;text-align:left;
+}
+.nav-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}
+.nav-item:hover{background:var(--bg);color:var(--ink)}
+.nav-item.on{background:var(--ac-teal-050);color:var(--ac-teal-600);font-weight:600}
+.nav-badge{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--red);color:#fff;padding:1px 6px;border-radius:999px}
+.nav-badge.gr{background:var(--ac-teal)}
+
+.main{padding:20px 24px 40px;min-width:0}
+
+/* page header (shared) */
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.page-head h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.3px}
+.page-sub{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.page-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:9px 14px;
+  border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--ac-teal);color:var(--ac-teal-600)}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.btn-primary{background:linear-gradient(135deg,var(--ac-teal),#00C4B4);color:#fff;border-color:transparent;box-shadow:0 4px 14px -4px rgba(0,156,168,.55)}
+.btn-primary:hover{color:#fff;opacity:.92}
+
+/* legacy overview widgets (Tổng quan) */
+.tabs{display:flex;gap:4px;background:#EAF0F1;padding:3px;border-radius:10px}
+.tab{padding:6px 14px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--ink-2);transition:.15s}
+.tab.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(8,38,43,.1)}
+.tab.ai{color:var(--violet);font-weight:600}
+.tab.ai::before{content:"✦ "}
+.select{
+  display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:9px;padding:8px 12px;font-size:12.5px;color:var(--ink-2);font-weight:500;
+}
+.select svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.card-label{font-size:12.5px;color:var(--ink-2);font-weight:500}
+.mini-sel{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:4px}
+.mini-sel svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2}
+.card-val{display:flex;align-items:baseline;gap:7px}
+.card-num{font-size:26px;font-weight:700;letter-spacing:-.6px}
+.delta{font-size:12px;font-weight:600;display:flex;align-items:center;gap:2px}
+.delta.up{color:var(--green)} .delta.down{color:var(--red)} .delta.flat{color:var(--amber)}
+.spark{margin-top:10px;width:100%;height:44px;display:block}
+
+.card-total{background:linear-gradient(150deg,#F0FBFC 0%,#FFFFFF 60%);border-color:rgba(0,156,168,.24)}
+.tot-head{display:flex;align-items:center;justify-content:space-between}
+.tot-num{font-size:30px;font-weight:800;color:var(--ac-teal-600);letter-spacing:-1px;margin:2px 0 12px}
+.tot-list{display:flex;flex-direction:column;gap:8px}
+.tot-row{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.tot-ico{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.tot-ico svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.2}
+.tot-name{color:var(--ink-2)}
+.tot-v{margin-left:auto;font-weight:700}
+
+.row2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:14px}
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-h h3{margin:0;font-size:14px;font-weight:600}
+.donut-wrap{display:flex;align-items:center;gap:24px}
+.legend{display:flex;flex-direction:column;gap:11px;flex:1}
+.leg{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.leg-d{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.leg-n{color:var(--ink-2)}
+.leg-v{margin-left:auto;font-weight:600}
+.leg-p{color:var(--ink-3);font-size:11.5px;width:38px;text-align:right}
+
+.todo{display:flex;flex-direction:column;gap:9px}
+.todo-item{
+  display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;
+  background:var(--bg);border:1px solid transparent;transition:.15s;
+}
+.todo-item:hover{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+.todo-ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex-shrink:0}
+.todo-ico svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2}
+.todo-t{font-size:12.5px;font-weight:600}
+.todo-s{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.todo-n{margin-left:auto;font-size:17px;font-weight:700}
+
+.ai{
+  background:linear-gradient(120deg,#F5F3FF 0%,#EEF6FF 55%,#F0FDFA 100%);
+  border:1px solid #DDD6FE;border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden;
+}
+.ai::after{
+  content:"";position:absolute;width:230px;height:230px;right:-70px;top:-90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(122,90,248,.14),transparent 70%);
+}
+.ai-h{display:flex;align-items:center;gap:9px;margin-bottom:12px;position:relative}
+.ai-badge{
+  width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#9B8AFB,#7A5AF8);
+  display:grid;place-items:center;color:#fff;font-size:13px;
+  box-shadow:0 4px 12px -3px rgba(122,90,248,.6);
+}
+.ai-h h3{margin:0;font-size:14px;font-weight:700}
+.ai-tag{
+  margin-left:auto;font-size:10.5px;font-weight:600;color:var(--violet);
+  background:rgba(122,90,248,.12);padding:4px 9px;border-radius:999px;
+}
+.ai p{margin:0 0 9px;font-size:13px;line-height:1.65;color:#33414A;position:relative}
+.ai p:last-child{margin-bottom:0}
+.ai b{font-weight:600;color:var(--ink)}
+.hi-r{color:var(--red);font-weight:700}
+.hi-g{color:var(--green);font-weight:700}
+
+/* filters + table (Hồ sơ / Hợp đồng) */
+.filters{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.f-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;font-size:12.5px;color:var(--ink-2);flex:1;min-width:200px;max-width:300px}
+.f-search svg{width:14px;height:14px;stroke:var(--ink-3);fill:none;stroke-width:2;flex-shrink:0}
+.f-search input{border:0;outline:0;background:none;font:inherit;width:100%;color:var(--ink)}
+.f-search input::placeholder{color:var(--ink-3)}
+
+.tablecard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;box-shadow:var(--shadow)}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+table.dt th{text-align:left;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;
+  color:var(--ink-3);padding:12px 16px;border-bottom:1px solid var(--line);background:#FAFCFD;white-space:nowrap}
+table.dt td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:middle;white-space:nowrap}
+table.dt tbody tr{cursor:pointer;transition:.12s}
+table.dt tbody tr:hover{background:var(--ac-teal-050)}
+table.dt tbody tr:last-child td{border-bottom:0}
+.namecell{display:flex;align-items:center;gap:10px}
+.mini-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.namecell b{color:var(--ink);font-weight:600;font-size:12.5px;display:block}
+.namecell small{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.badge.green{background:rgba(18,183,106,.12);color:var(--green)}
+.badge.teal{background:var(--ac-teal-050);color:var(--ac-teal-600)}
+.badge.pink{background:rgba(246,112,199,.14);color:#D6409F}
+.badge.amber{background:rgba(247,144,9,.14);color:var(--amber)}
+.badge.red{background:rgba(240,68,56,.12);color:var(--red)}
+.badge.gray{background:#EEF2F3;color:var(--ink-2)}
+
+.alert-bar{display:flex;align-items:center;gap:10px;background:#FFF7EC;border:1px solid #FCE3B0;color:#92450C;
+  border-radius:12px;padding:12px 16px;font-size:12.5px;margin-bottom:14px}
+.alert-bar svg{width:16px;height:16px;stroke:#B5540D;fill:none;stroke-width:2;flex-shrink:0}
+.alert-bar b{font-weight:700}
+
+/* stepper (Thử việc / Gia hạn HĐ) */
+.stepper{display:flex;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 20px 18px;margin-bottom:16px;box-shadow:var(--shadow);overflow-x:auto}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;width:118px;flex-shrink:0;position:relative}
+.step-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;
+  border:2px solid var(--line);color:var(--ink-3);background:#fff;z-index:1;flex-shrink:0}
+.step.done .step-dot{background:var(--green);border-color:var(--green);color:#fff}
+.step.active .step-dot{background:var(--ac-teal);border-color:var(--ac-teal);color:#fff;box-shadow:0 0 0 4px var(--ac-teal-050)}
+.step-line{position:absolute;top:13px;left:-59px;width:118px;height:2px;background:var(--line);z-index:0}
+.step:first-child .step-line{display:none}
+.step.done .step-line{background:var(--green)}
+.step-name{font-size:10.5px;font-weight:600;margin-top:8px;color:var(--ink-2);line-height:1.35;padding:0 3px}
+.step-meta{font-size:9.5px;color:var(--ink-3);margin-top:2px}
+
+/* employee full-page profile */
+.ep-wrap{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.ep-photo{height:150px;position:relative;background:linear-gradient(120deg,#0b2e33 0%,#155b64 40%,#2f7f74 70%,#d7a355 100%);overflow:hidden}
+.ep-photo::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:24px 24px}
+.ep-photo::after{content:"";position:absolute;width:340px;height:340px;right:-80px;top:-160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,150,.35),transparent 70%)}
+.ep-back{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;z-index:3;transition:.15s}
+.ep-back:hover{background:rgba(255,255,255,.3)}
+.ep-back svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
+
+.ep-overlay{position:relative;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  display:flex;align-items:flex-end;gap:22px;padding:0 26px 16px;flex-wrap:wrap;min-height:96px}
+.ep-avwrap{position:relative;margin-top:-38px;flex-shrink:0}
+.ep-av{width:82px;height:82px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff;box-shadow:var(--shadow-lg)}
+.ep-av-edit{position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}
+.ep-av-edit svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2}
+.ep-id-block{padding-bottom:6px}
+.ep-name{font-size:18px;font-weight:700;color:var(--ink)}
+.ep-code{font-size:12px;color:var(--ink-3);margin-top:2px}
+.ep-facts{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:10px 30px;flex:1;padding-bottom:10px;min-width:280px}
+.ep-fact label{display:block;font-size:10.5px;color:var(--ink-3);margin-bottom:2px}
+.ep-fact div{font-size:12px;font-weight:600;color:var(--ink)}
+.ep-actions{display:flex;gap:8px;padding-bottom:10px;margin-left:auto}
+
+.ep-body{display:flex;border-top:1px solid var(--line)}
+.epnav{width:230px;flex-shrink:0;padding:16px 10px;border-right:1px solid var(--line)}
+.epnav .f-search{max-width:100%;margin:0 2px 10px}
+.epnav-item{display:block;width:100%;text-align:left;padding:8px 12px;font-size:12px;color:var(--ink-2);
+  border-left:2px solid transparent;transition:.15s;line-height:1.4}
+.epnav-item:hover{background:var(--bg)}
+.epnav-item.on{border-left-color:var(--ac-teal);color:var(--ac-teal-600);font-weight:700;background:var(--ac-teal-050)}
+.ep-content{flex:1;padding:4px 0 10px;min-width:0}
+.ep-content .acc{border:0;border-radius:0;margin-bottom:0;border-bottom:1px solid var(--line)}
+.ep-content .acc:last-child{border-bottom:0}
+.ep-content .acc-h{background:none;padding:16px 28px;font-size:14px;font-weight:700}
+.ep-content .acc-body{padding:0 28px}
+.ep-content .acc.open .acc-body{padding:0 28px 22px;max-height:2400px}
+.ep-sub{font-size:12px;font-weight:700;color:var(--ink);margin:16px 0 6px}
+.ep-sub:first-of-type{margin-top:2px}
+
+.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.acc-h{display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:12.5px;font-weight:600;background:#FAFCFD;width:100%;text-align:left}
+.acc-h svg{width:13px;height:13px;stroke:var(--ink-3);fill:none;stroke-width:2.2;margin-left:auto;transition:.2s;flex-shrink:0}
+.acc.open .acc-h svg{transform:rotate(180deg)}
+.acc-body{padding:0 14px;max-height:0;overflow:hidden;transition:.22s}
+.acc.open .acc-body{padding:12px 14px 16px;max-height:900px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.f{font-size:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.f label{display:block;color:var(--ink-3);margin-bottom:3px;font-size:11px}
+.f div{color:var(--ink);font-weight:500}
+.fam-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fam-row:last-child{border-bottom:0}
+.fam-row span:last-child{color:var(--ink-3);flex-shrink:0}
+.doc-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.doc-row:last-child{border-bottom:0}
+.doc-row svg{width:16px;height:16px;stroke:var(--ac-teal-600);fill:none;stroke-width:1.8;flex-shrink:0}
+.doc-row span{flex:1;color:var(--ink)}
+.doc-row a{color:var(--ac-teal-600);font-weight:600;font-size:11.5px}
+.log-row{font-size:11.5px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.log-row:last-child{border-bottom:0}
+.log-row b{color:var(--ink)}
+.log-diff{color:var(--ink-3);margin-top:2px}
+.log-diff s{color:var(--red);text-decoration:line-through;margin-right:4px}
+.log-diff em{color:var(--green);font-style:normal;font-weight:600}
+.log-time{color:var(--ink-3);font-size:10.5px;margin-top:3px}
+
+@media(max-width:760px){
+  .ep-body{flex-direction:column}
+  .epnav{width:100%;border-right:0;border-bottom:1px solid var(--line)}
+}
+
+/* ============ RECRUITMENT: kanban / agenda / funnel ============ */
+.kanban{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.kanban-col{background:#EEF3F4;border-radius:14px;padding:12px;width:230px;flex-shrink:0;min-height:80px}
+.kanban-col-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 4px}
+.kanban-col-h h4{margin:0;font-size:11px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.3px}
+.kanban-count{font-size:10.5px;font-weight:700;color:var(--ink-3);background:#fff;border-radius:999px;padding:2px 8px;flex-shrink:0}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+.kcard:hover{border-color:rgba(0,156,168,.4);transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(0,156,168,.35)}
+.kcard-top{display:flex;align-items:center;gap:8px}
+.kcard-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.kcard-name{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3}
+.kcard-role{font-size:10.5px;color:var(--ink-3);margin-top:7px}
+.kcard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.kcard-score{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
+.kcard-score.green{background:rgba(18,183,106,.14);color:var(--green)}
+.kcard-score.teal{background:var(--ac-teal-050);color:var(--ac-teal-600)}
+.kcard-score.amber{background:rgba(247,144,9,.14);color:var(--amber)}
+.kcard-score.red{background:rgba(240,68,56,.12);color:var(--red)}
+.kcard-date{font-size:9.5px;color:var(--ink-3)}
+
+.agenda-day{margin-bottom:22px}
+.agenda-date{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.agenda-date span{font-size:10.5px;font-weight:600;color:var(--ink-3);background:var(--bg);padding:3px 9px;border-radius:999px}
+.agenda-item{display:flex;gap:14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;align-items:center;box-shadow:var(--shadow)}
+.agenda-time{width:56px;flex-shrink:0;font-size:13px;font-weight:700;color:var(--ac-teal-600);text-align:center;line-height:1.3}
+.agenda-time small{display:block;font-size:9px;color:var(--ink-3);font-weight:500}
+.agenda-body{flex:1;min-width:0}
+.agenda-title{font-size:12.5px;font-weight:600}
+.agenda-sub{font-size:11px;color:var(--ink-3);margin-top:3px}
+
+.funnel{display:flex;flex-direction:column;gap:11px}
+.funnel-row{display:flex;align-items:center;gap:14px}
+.funnel-label{width:150px;font-size:12px;color:var(--ink-2);flex-shrink:0}
+.funnel-bar-wrap{flex:1;background:#EEF3F4;border-radius:8px;height:32px;position:relative;overflow:hidden}
+.funnel-bar{height:100%;border-radius:8px;display:flex;align-items:center;padding-left:12px;color:#fff;font-size:12px;font-weight:700;transition:.3s}
+.funnel-pct{width:56px;text-align:right;font-size:11.5px;color:var(--ink-3);flex-shrink:0}
+
+.srcbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px}
+.srcbar-label{width:110px;color:var(--ink-2);flex-shrink:0}
+.srcbar-wrap{flex:1;background:#EEF3F4;border-radius:6px;height:16px;overflow:hidden}
+.srcbar-fill{height:100%;border-radius:6px}
+.srcbar-val{width:34px;text-align:right;color:var(--ink-3);font-size:11px;flex-shrink:0}
+
+/* candidate table view: view tabs, skill tags, score bar */
+.viewtabs{display:inline-flex;gap:4px;background:#EAF0F1;padding:3px;border-radius:10px;margin-bottom:14px}
+.viewtab{padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.viewtab.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(8,38,43,.1)}
+
+.tag{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;margin:2px 3px 2px 0}
+.tag.ok{background:rgba(18,183,106,.12);color:var(--green)}
+.tag.no{background:rgba(240,68,56,.1);color:var(--red)}
+
+.scorebar-wrap{display:flex;align-items:center;gap:8px;min-width:120px}
+.scorebar-track{flex:1;height:8px;background:#EEF3F4;border-radius:999px;overflow:hidden;min-width:60px}
+.scorebar-fill{height:100%;border-radius:999px}
+.scorebar-val{font-size:11.5px;font-weight:700;flex-shrink:0;width:34px;text-align:right;color:var(--ink)}
+
+/* CV viewer modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(8,38,43,.5);opacity:0;pointer-events:none;
+  transition:.2s;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.cv-modal{background:#fff;border-radius:16px;width:920px;max-width:96vw;max-height:88vh;overflow:hidden;
+  display:flex;box-shadow:var(--shadow-lg);transform:translateY(16px);transition:.22s;position:relative}
+.modal-overlay.show .cv-modal{transform:translateY(0)}
+.cv-modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;
+  background:rgba(8,38,43,.06);display:grid;place-items:center;color:var(--ink-2);z-index:5;transition:.15s}
+.cv-modal-close:hover{background:rgba(8,38,43,.12)}
+.cv-modal-close svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.cv-doc{flex:1.35;background:var(--bg);padding:28px;overflow-y:auto}
+.cv-paper{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:32px 36px;min-height:100%;font-size:12px;color:var(--ink-2);line-height:1.7}
+.cv-paper h4{margin:20px 0 8px;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.cv-paper h4:first-of-type{margin-top:0}
+.cv-name{font-size:19px;font-weight:800;color:var(--ink)}
+.cv-role{font-size:12.5px;color:var(--ac-teal-600);font-weight:600;margin-top:2px}
+.cv-contact{font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.cv-skill-list{margin:0;padding-left:18px}
+.cv-skill-list li{margin-bottom:4px}
+.cv-side{flex:1;border-left:1px solid var(--line);padding:26px 24px;overflow-y:auto;min-width:260px}
+.cv-side h5{margin:0 0 4px;font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px}
+.cv-score-big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:2px 0 14px}
+.cv-side-sec{margin-bottom:18px}
+
+@media(max-width:700px){
+  .cv-modal{flex-direction:column;max-height:92vh}
+  .cv-side{border-left:0;border-top:1px solid var(--line)}
+}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);
+  background:var(--ac-dark);color:#fff;font-size:13px;padding:12px 20px;border-radius:11px;
+  box-shadow:var(--shadow-lg);opacity:0;transition:.3s cubic-bezier(.4,0,.2,1);z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .row2{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#fff" stroke-width="2.4"/><path d="M15 9H9v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="brand-name">APPS<span>CYCLONE</span></div>
+  </div>
+  <div class="brand-div"></div>
+  <div class="brand-app">HR Automation System</div>
+  <div class="topbar-right">
+    <button class="tb-icon" title="Trợ lý AI"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+    <button class="tb-icon" title="Thông báo"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 21a2 2 0 01-3.4 0"/></svg><span class="tb-dot"></span></button>
+    <div class="avatar">HT</div>
+  </div>
+</div>
+
+<!-- ================= SCREEN 1 — LAUNCHER ================= -->
+<div class="screen active" id="screen-home">
+  <div class="launcher">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Nhân sự</div>
+          <div class="panel-sub">9 phân hệ đang hoạt động</div>
+        </div>
+        <div class="chip">● Tất cả đã kích hoạt</div>
+      </div>
+
+      <div class="grid">
+        <button class="mod" onclick="go('recruit')">
+          <div class="mod-ico g-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Tuyển dụng</div><div class="mod-desc">Quản lý tuyển dụng</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span class="mod-cta">Mở →</span>
+        </button>
+
+        <button class="mod" onclick="go('dash')">
+          <div class="mod-ico g-teal"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Thông tin nhân sự</div><div class="mod-desc">Hệ thống thông tin nhân sự</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span class="mod-cta">Mở →</span>
+        </button>
+
+        <button class="mod" onclick="notReady('Dự án')">
+          <div class="mod-ico g-sky"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Dự án</div><div class="mod-desc">Quản trị dự án</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        </button>
+
+        <button class="mod" onclick="notReady('Đánh giá')">
+          <div class="mod-ico g-pink"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9z"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Đánh giá</div><div class="mod-desc">Đánh giá năng suất, năng lực</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        </button>
+
+        <button class="mod" onclick="notReady('Chấm công')">
+          <div class="mod-ico g-orange"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3 2.5-4.5 5.2-4.5 8.2a4.5 4.5 0 009 0c0-3-1.5-5.7-4.5-8.2z"/><path d="M12 20.5v-4"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Chấm công</div><div class="mod-desc">Chấm công, thời gian làm việc</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        </button>
+
+        <button class="mod" onclick="notReady('Tiền lương')">
+          <div class="mod-ico g-green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.6-.8-1.5-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4 0 1.1-1 2-2.5 2-1.1 0-2-.4-2.6-1.2M12 6.6v10.8"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Tiền lương</div><div class="mod-desc">Tính lương tự động</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        </button>
+
+        <button class="mod" onclick="notReady('Bảo hiểm xã hội')">
+          <div class="mod-ico g-indigo"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 3v5c0 4.3-2.9 7.7-7 9-4.1-1.3-7-4.7-7-9v-5z"/><path d="M9.3 12.2l1.9 1.9 3.6-3.8"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Bảo hiểm xã hội</div><div class="mod-desc">Kê khai Bảo hiểm xã hội</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        </button>
+
+        <button class="mod" onclick="notReady('Thuế TNCN')">
+          <div class="mod-ico g-red"><svg viewBox="0 0 24 24"><path d="M5.5 20.5V8.5L12 4l6.5 4.5v12"/><path d="M9.5 20.5v-5h5v5M3.5 20.5h17"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Thuế TNCN</div><div class="mod-desc">Kê khai thuế TNCN</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        </button>
+
+        <button class="mod" onclick="notReady('Quản lý tài liệu')">
+          <div class="mod-ico g-lime"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.2v5c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-5M21 8v6"/></svg></div>
+          <div class="mod-txt"><div class="mod-name">Quản lý tài liệu</div><div class="mod-desc">Quản lý và lưu trữ tài liệu</div></div>
+          <span class="mod-on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>Apps Cyclone Technology JSC</b>
+    <span class="foot-sep"></span> HR Automation System v1.0
+    <span class="foot-sep"></span> Bản demo giao diện
+  </div>
+</div>
+
+<!-- ================= SCREEN 2 — THÔNG TIN NHÂN SỰ ================= -->
+<div class="screen" id="screen-dash">
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="side">
+      <button class="back-btn" onclick="go('home')">
+        <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg> Tất cả phân hệ
+      </button>
+      <div class="side-label">Thông tin nhân sự</div>
+      <nav class="nav">
+        <button class="nav-item on" data-nav onclick="showPage('overview',this)"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg> Tổng quan</button>
+        <button class="nav-item" id="nav-profile" data-nav onclick="showPage('profile',this)"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V8.5z"/><path d="M14 3.5v5h5"/></svg> Hồ sơ <span class="nav-badge gr">247</span></button>
+        <button class="nav-item" data-nav onclick="showPage('contracts',this)"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h4"/></svg> Hợp đồng <span class="nav-badge">12</span></button>
+        <button class="nav-item" onclick="notReady('Thuyên chuyển / Bổ nhiệm')"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg> Thuyên chuyển / Bổ nhiệm</button>
+        <button class="nav-item" onclick="notReady('Miễn nhiệm')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7"/></svg> Miễn nhiệm</button>
+        <button class="nav-item" onclick="notReady('Nghỉ việc')"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h9"/></svg> Nghỉ việc</button>
+      </nav>
+      <div class="side-label" style="margin-top:18px">Đánh giá</div>
+      <nav class="nav">
+        <button class="nav-item" data-nav onclick="showPage('probation',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Thử việc <span class="nav-badge">8</span></button>
+        <button class="nav-item" data-nav onclick="showPage('renewal',this)"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.5-6"/><path d="M19 3v4.5h-4.5"/></svg> Gia hạn HĐ <span class="nav-badge">4</span></button>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- ======= PAGE: TỔNG QUAN ======= -->
+      <section class="page active" id="page-overview">
+        <div class="page-head">
+          <h2>Thông tin nhân sự</h2>
+          <div class="tabs">
+            <button class="tab ai">Trợ lý AI</button>
+            <button class="tab on">Tổng quan</button>
+            <button class="tab">Báo cáo</button>
+            <button class="tab">Nhắc việc</button>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary">✨ Tính năng mới</button>
+            <div class="select">Tất cả đơn vị <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="cards">
+          <div class="card">
+            <div class="card-top">
+              <span class="card-label">Nhân viên mới</span>
+              <span class="mini-sel">Tháng này <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <div class="card-val">
+              <span class="card-num">4</span>
+              <span class="delta up">↑ 50%</span>
+            </div>
+            <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none">
+              <defs><linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12B76A" stop-opacity=".26"/><stop offset="100%" stop-color="#12B76A" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,34 C22,32 34,24 56,26 C80,28 92,14 116,17 C140,20 154,8 176,6 L200,4 L200,44 L0,44 Z" fill="url(#gG)"/>
+              <path d="M0,34 C22,32 34,24 56,26 C80,28 92,14 116,17 C140,20 154,8 176,6 L200,4" fill="none" stroke="#12B76A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="card-label">Thử việc thành công</span>
+              <span class="mini-sel">Tháng này <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <div class="card-val">
+              <span class="card-num">4</span>
+              <span class="delta up">↑ 50%</span>
+            </div>
+            <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none">
+              <defs><linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F04438" stop-opacity=".22"/><stop offset="100%" stop-color="#F04438" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,10 C24,12 36,26 60,24 C84,22 96,34 120,30 C144,26 158,14 180,12 L200,10 L200,44 L0,44 Z" fill="url(#gR)"/>
+              <path d="M0,10 C24,12 36,26 60,24 C84,22 96,34 120,30 C144,26 158,14 180,12 L200,10" fill="none" stroke="#F04438" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="card-label">Nghỉ việc</span>
+              <span class="mini-sel">Tháng này <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <div class="card-val">
+              <span class="card-num">4</span>
+              <span class="delta flat">− 0%</span>
+            </div>
+            <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none">
+              <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F79009" stop-opacity=".24"/><stop offset="100%" stop-color="#F79009" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,22 C24,20 36,28 60,26 C84,24 96,18 120,20 C144,22 158,26 180,22 L200,20 L200,44 L0,44 Z" fill="url(#gA)"/>
+              <path d="M0,22 C24,20 36,28 60,26 C84,24 96,18 120,20 C144,22 158,26 180,22 L200,20" fill="none" stroke="#F79009" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="card card-total">
+            <div class="tot-head">
+              <span class="card-label">Tổng số nhân viên</span>
+              <span class="mini-sel">⟳</span>
+            </div>
+            <div class="tot-num">5.485</div>
+            <div class="tot-list">
+              <div class="tot-row">
+                <span class="tot-ico" style="background:var(--green)"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                <span class="tot-name">Chính thức</span><span class="tot-v">5.000</span>
+              </div>
+              <div class="tot-row">
+                <span class="tot-ico" style="background:var(--ac-teal)"><svg viewBox="0 0 24 24"><path d="M12 7.5V12l3 2"/><circle cx="12" cy="12" r="8"/></svg></span>
+                <span class="tot-name">Thử việc</span><span class="tot-v">250</span>
+              </div>
+              <div class="tot-row">
+                <span class="tot-ico" style="background:#F670C7"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-7-9.2A3.9 3.9 0 0112 8.4a3.9 3.9 0 017 2.9c0 4.8-7 9.2-7 9.2z"/></svg></span>
+                <span class="tot-name">Nghỉ thai sản</span><span class="tot-v">150</span>
+              </div>
+              <div class="tot-row">
+                <span class="tot-ico" style="background:var(--violet)"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span>
+                <span class="tot-name">Khác</span><span class="tot-v">85</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2 -->
+        <div class="row2">
+          <div class="card">
+            <div class="card-h">
+              <h3>Cơ cấu lao động theo loại hợp đồng</h3>
+              <span class="mini-sel">Năm 2026 <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <div class="donut-wrap">
+              <svg width="168" height="168" viewBox="0 0 42 42">
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#EEF3F4" stroke-width="6"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#12B76A" stroke-width="6"
+                        stroke-dasharray="91.2 8.8" stroke-dashoffset="25" stroke-linecap="round"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#009CA8" stroke-width="6"
+                        stroke-dasharray="4.6 95.4" stroke-dashoffset="-66.2" stroke-linecap="round"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#F670C7" stroke-width="6"
+                        stroke-dasharray="2.7 97.3" stroke-dashoffset="-70.8" stroke-linecap="round"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#7A5AF8" stroke-width="6"
+                        stroke-dasharray="1.5 98.5" stroke-dashoffset="-73.5" stroke-linecap="round"/>
+                <text x="21" y="20" text-anchor="middle" font-size="6.4" font-weight="800" fill="#0F1F23">5.485</text>
+                <text x="21" y="25.4" text-anchor="middle" font-size="2.9" fill="#8AA0A7">nhân viên</text>
+              </svg>
+              <div class="legend">
+                <div class="leg"><span class="leg-d" style="background:#12B76A"></span><span class="leg-n">HĐLĐ không xác định thời hạn</span><span class="leg-v">5.000</span><span class="leg-p">91,2%</span></div>
+                <div class="leg"><span class="leg-d" style="background:#009CA8"></span><span class="leg-n">HĐ thử việc</span><span class="leg-v">250</span><span class="leg-p">4,6%</span></div>
+                <div class="leg"><span class="leg-d" style="background:#F670C7"></span><span class="leg-n">Tạm hoãn / thai sản</span><span class="leg-v">150</span><span class="leg-p">2,7%</span></div>
+                <div class="leg"><span class="leg-d" style="background:#7A5AF8"></span><span class="leg-n">Khác (CTV, thời vụ)</span><span class="leg-v">85</span><span class="leg-p">1,5%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <h3>Việc cần xử lý</h3>
+              <span class="mini-sel">Tuần này <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <div class="todo">
+              <div class="todo-item" onclick="notReady('Đánh giá thử việc sắp đến hạn')">
+                <span class="todo-ico" style="background:linear-gradient(135deg,#00C4B4,#009CA8)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+                <div><div class="todo-t">Đánh giá thử việc sắp đến hạn</div><div class="todo-s">Kích hoạt trước 15 ngày · SLA 3 ngày làm việc</div></div>
+                <span class="todo-n" style="color:var(--ac-teal-600)">8</span>
+              </div>
+              <div class="todo-item">
+                <span class="todo-ico" style="background:linear-gradient(135deg,#FDB022,#F79009)"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.5-6"/><path d="M19 3v4.5h-4.5"/></svg></span>
+                <div><div class="todo-t">Gia hạn hợp đồng sắp hết hạn</div><div class="todo-s">Kích hoạt trước 45 ngày · Chờ TL/PM đánh giá</div></div>
+                <span class="todo-n" style="color:var(--amber)">4</span>
+              </div>
+              <div class="todo-item">
+                <span class="todo-ico" style="background:linear-gradient(135deg,#9B8AFB,#7A5AF8)"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+                <div><div class="todo-t">Chờ Ban Giám đốc phê duyệt</div><div class="todo-s">HR đã tổng hợp · SLA 3 ngày làm việc</div></div>
+                <span class="todo-n" style="color:var(--violet)">3</span>
+              </div>
+              <div class="todo-item">
+                <span class="todo-ico" style="background:linear-gradient(135deg,#FF8A80,#F04438)"><svg viewBox="0 0 24 24"><path d="M12 8.5v5M12 17h.01"/><path d="M10.3 3.9L2.6 17.4a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span>
+                <div><div class="todo-t">Hộ chiếu sắp hết hạn</div><div class="todo-s">Cần thông báo nhân viên gia hạn (trước 90 ngày)</div></div>
+                <span class="todo-n" style="color:var(--red)">2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI SUMMARY -->
+        <div class="ai">
+          <div class="ai-h">
+            <span class="ai-badge">✦</span>
+            <h3>AI Tóm tắt tình hình nhân sự</h3>
+            <span class="ai-tag">Cập nhật 5 phút trước</span>
+          </div>
+          <p><b>Số lượng nhân sự</b> tăng cao bất thường (<span class="hi-r">&gt;18%</span>), cần kiểm soát chặt chẽ quy trình tuyển dụng, rà soát nhu cầu thực tế.</p>
+          <p><b>Phòng kinh doanh</b> có số lượng nhân viên tuyển mới vượt mức định biên, cần kiểm tra để tránh phát sinh chi phí không hợp lý.</p>
+          <p><b>Tỷ lệ thử việc đạt</b> đang ở mức <span class="hi-g">92%</span> — cao hơn 8% so với quý trước, cho thấy chất lượng tuyển dụng đầu vào được cải thiện.</p>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: HỒ SƠ NHÂN VIÊN ======= -->
+      <section class="page" id="page-profile">
+        <div class="page-head">
+          <div>
+            <h2>Hồ sơ nhân viên</h2>
+            <div class="page-sub">247 nhân viên · CSDL tập trung, thay thế Google Sheets</div>
+          </div>
+          <div class="page-actions">
+            <button class="btn" onclick="notReady('Nhập Excel')"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg> Nhập Excel</button>
+            <button class="btn" onclick="notReady('Xuất Excel')"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 19h16"/></svg> Xuất Excel</button>
+            <button class="btn btn-primary" onclick="notReady('Thêm nhân viên')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Thêm nhân viên</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="f-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Tìm theo tên, mã nhân viên..."></div>
+          <div class="select">Tất cả phòng ban <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="select">Tất cả trạng thái <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+
+        <div class="tablecard">
+          <table class="dt">
+            <thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Chức danh</th><th>Ngày vào làm</th><th>Trạng thái</th></tr></thead>
+            <tbody id="emp-tbody">
+              <tr onclick="openEmpPage(this)" data-name="Nguyễn Văn An" data-id="NV-0001" data-dept="Phòng Kinh doanh" data-title="Chuyên viên Kinh doanh" data-status="Chính thức" data-badge="green" data-color="g-blue" data-init="AN" data-joined="12/03/2022" data-official="12/06/2022" data-phone="0903 111 222" data-email="an.nguyen@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-blue">AN</span><div><b>Nguyễn Văn An</b><small>NV-0001</small></div></div></td>
+                <td>Phòng Kinh doanh</td><td>Chuyên viên Kinh doanh</td><td>12/03/2022</td>
+                <td><span class="badge green">Chính thức</span></td>
+              </tr>
+              <tr onclick="openEmpPage(this)" data-name="Trần Thị Bích" data-id="NV-0002" data-dept="Phòng Kỹ thuật" data-title="Lập trình viên" data-status="Thử việc" data-badge="teal" data-color="g-teal" data-init="TB" data-joined="05/06/2023" data-official="—" data-phone="0912 345 678" data-email="bich.tran@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-teal">TB</span><div><b>Trần Thị Bích</b><small>NV-0002</small></div></div></td>
+                <td>Phòng Kỹ thuật</td><td>Lập trình viên</td><td>05/06/2023</td>
+                <td><span class="badge teal">Thử việc</span></td>
+              </tr>
+              <tr onclick="openEmpPage(this)" data-name="Lê Hoàng Cường" data-id="NV-0003" data-dept="Phòng Nhân sự" data-title="Chuyên viên Tuyển dụng" data-status="Chính thức" data-badge="green" data-color="g-violet" data-init="LC" data-joined="20/01/2021" data-official="20/04/2021" data-phone="0934 222 333" data-email="cuong.le@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-violet">LC</span><div><b>Lê Hoàng Cường</b><small>NV-0003</small></div></div></td>
+                <td>Phòng Nhân sự</td><td>Chuyên viên Tuyển dụng</td><td>20/01/2021</td>
+                <td><span class="badge green">Chính thức</span></td>
+              </tr>
+              <tr onclick="openEmpPage(this)" data-name="Phạm Thị Dung" data-id="NV-0004" data-dept="Phòng Kế toán" data-title="Kế toán trưởng" data-status="Nghỉ thai sản" data-badge="pink" data-color="g-pink" data-init="PD" data-joined="15/09/2020" data-official="15/12/2020" data-phone="0977 444 555" data-email="dung.pham@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-pink">PD</span><div><b>Phạm Thị Dung</b><small>NV-0004</small></div></div></td>
+                <td>Phòng Kế toán</td><td>Kế toán trưởng</td><td>15/09/2020</td>
+                <td><span class="badge pink">Nghỉ thai sản</span></td>
+              </tr>
+              <tr onclick="openEmpPage(this)" data-name="Hoàng Văn Em" data-id="NV-0005" data-dept="Phòng Kỹ thuật" data-title="Trưởng nhóm QA" data-status="Chính thức" data-badge="green" data-color="g-indigo" data-init="HE" data-joined="02/11/2022" data-official="02/02/2023" data-phone="0966 555 666" data-email="em.hoang@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-indigo">HE</span><div><b>Hoàng Văn Em</b><small>NV-0005</small></div></div></td>
+                <td>Phòng Kỹ thuật</td><td>Trưởng nhóm QA</td><td>02/11/2022</td>
+                <td><span class="badge green">Chính thức</span></td>
+              </tr>
+              <tr onclick="openEmpPage(this)" data-name="Vũ Thị Giang" data-id="NV-0006" data-dept="Phòng Marketing" data-title="Chuyên viên Content" data-status="Thử việc" data-badge="teal" data-color="g-orange" data-init="VG" data-joined="18/07/2023" data-official="—" data-phone="0988 666 777" data-email="giang.vu@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-orange">VG</span><div><b>Vũ Thị Giang</b><small>NV-0006</small></div></div></td>
+                <td>Phòng Marketing</td><td>Chuyên viên Content</td><td>18/07/2023</td>
+                <td><span class="badge teal">Thử việc</span></td>
+              </tr>
+              <tr onclick="openEmpPage(this)" data-name="Đặng Văn Hải" data-id="NV-0007" data-dept="Phòng Kinh doanh" data-title="Trưởng phòng Kinh doanh" data-status="Chính thức" data-badge="green" data-color="g-green" data-init="ĐH" data-joined="10/04/2019" data-official="10/07/2019" data-phone="0909 777 888" data-email="hai.dang@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-green">ĐH</span><div><b>Đặng Văn Hải</b><small>NV-0007</small></div></div></td>
+                <td>Phòng Kinh doanh</td><td>Trưởng phòng Kinh doanh</td><td>10/04/2019</td>
+                <td><span class="badge green">Chính thức</span></td>
+              </tr>
+              <tr onclick="openEmpPage(this)" data-name="Bùi Thị Hoa" data-id="NV-0008" data-dept="Phòng Kỹ thuật" data-title="Thực tập sinh" data-status="CTV / Thời vụ" data-badge="gray" data-color="g-red" data-init="BH" data-joined="01/08/2023" data-official="—" data-phone="0918 888 999" data-email="hoa.bui@appscyclone.com">
+                <td><div class="namecell"><span class="mini-av g-red">BH</span><div><b>Bùi Thị Hoa</b><small>NV-0008</small></div></div></td>
+                <td>Phòng Kỹ thuật</td><td>Thực tập sinh</td><td>01/08/2023</td>
+                <td><span class="badge gray">CTV / Thời vụ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: HỢP ĐỒNG ======= -->
+      <section class="page" id="page-contracts">
+        <div class="page-head">
+          <div>
+            <h2>Hợp đồng</h2>
+            <div class="page-sub">Hợp đồng thử việc · HĐLĐ chính thức · Phụ lục · Quyết định nghỉ việc</div>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" onclick="notReady('Tạo hợp đồng')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Tạo hợp đồng</button>
+          </div>
+        </div>
+
+        <div class="alert-bar">
+          <svg viewBox="0 0 24 24"><path d="M12 8.5v5M12 17h.01"/><path d="M10.3 3.9L2.6 17.4a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+          <span><b>2 hợp đồng</b> sắp hết hạn trong 45 ngày tới — hệ thống sẽ tự động khởi tạo đánh giá tương ứng.</span>
+        </div>
+
+        <div class="filters">
+          <div class="f-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Tìm theo tên nhân viên..."></div>
+          <div class="select">Tất cả loại hợp đồng <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="select">Tất cả trạng thái <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+
+        <div class="tablecard">
+          <table class="dt">
+            <thead><tr><th>Nhân viên</th><th>Loại hợp đồng</th><th>Ngày bắt đầu</th><th>Ngày hết hạn</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-teal">TB</span><b>Trần Thị Bích</b></div></td>
+                <td>Hợp đồng thử việc</td><td>05/06/2023</td><td>05/09/2023</td>
+                <td><span class="badge amber">Sắp hết hạn · 12 ngày</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-blue">AN</span><b>Nguyễn Văn An</b></div></td>
+                <td>HĐLĐ không xác định thời hạn</td><td>12/03/2023</td><td>—</td>
+                <td><span class="badge green">Còn hiệu lực</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-orange">VG</span><b>Vũ Thị Giang</b></div></td>
+                <td>Hợp đồng thử việc</td><td>18/07/2023</td><td>18/10/2023</td>
+                <td><span class="badge green">Còn hiệu lực</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-violet">LC</span><b>Lê Hoàng Cường</b></div></td>
+                <td>HĐLĐ có thời hạn 2 năm</td><td>20/01/2024</td><td>20/01/2026</td>
+                <td><span class="badge amber">Sắp hết hạn · 45 ngày</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-pink">PD</span><b>Phạm Thị Dung</b></div></td>
+                <td>Phụ lục HĐLĐ · Điều chỉnh lương</td><td>15/09/2025</td><td>—</td>
+                <td><span class="badge green">Còn hiệu lực</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-indigo">HE</span><b>Hoàng Văn Em</b></div></td>
+                <td>HĐLĐ không xác định thời hạn</td><td>02/11/2022</td><td>—</td>
+                <td><span class="badge green">Còn hiệu lực</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-green">ĐH</span><b>Đặng Văn Hải</b></div></td>
+                <td>HĐLĐ không xác định thời hạn</td><td>10/04/2019</td><td>—</td>
+                <td><span class="badge green">Còn hiệu lực</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-red">BH</span><b>Bùi Thị Hoa</b></div></td>
+                <td>Hợp đồng thời vụ</td><td>01/08/2023</td><td>01/02/2024</td>
+                <td><span class="badge green">Còn hiệu lực</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: ĐÁNH GIÁ THỬ VIỆC ======= -->
+      <section class="page" id="page-probation">
+        <div class="page-head">
+          <div>
+            <h2>Đánh giá thử việc</h2>
+            <div class="page-sub">8 vòng đang xử lý · Kích hoạt tự động 15 ngày trước khi hết hạn thử việc</div>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <div class="step done"><div class="step-dot">✓</div><div class="step-name">Kích hoạt đánh giá</div><div class="step-meta">Hệ thống</div></div>
+          <div class="step done"><div class="step-line"></div><div class="step-dot">✓</div><div class="step-name">Nhân viên tự đánh giá</div><div class="step-meta">SLA 3 ngày</div></div>
+          <div class="step active"><div class="step-line"></div><div class="step-dot">3</div><div class="step-name">TL / PM đánh giá</div><div class="step-meta">SLA 3 ngày</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">4</div><div class="step-name">HR tổng hợp</div><div class="step-meta">SLA 2 ngày</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">5</div><div class="step-name">BGĐ phê duyệt</div><div class="step-meta">SLA 3 ngày</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">6</div><div class="step-name">Thông báo kết quả</div><div class="step-meta">HR gửi email</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">7</div><div class="step-name">Soạn HĐLĐ / Phụ lục</div><div class="step-meta">HR xuất PDF</div></div>
+        </div>
+
+        <div class="tablecard">
+          <table class="dt">
+            <thead><tr><th>Nhân viên</th><th>Bước hiện tại</th><th>Hết hạn thử việc</th><th>Trạng thái SLA</th></tr></thead>
+            <tbody>
+              <tr onclick="notReady('Chi tiết đánh giá thử việc')">
+                <td><div class="namecell"><span class="mini-av g-teal">TB</span><b>Trần Thị Bích</b></div></td>
+                <td>3 · TL / PM đánh giá</td><td>05/09/2023</td>
+                <td><span class="badge teal">Còn 1 ngày</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết đánh giá thử việc')">
+                <td><div class="namecell"><span class="mini-av g-orange">VG</span><b>Vũ Thị Giang</b></div></td>
+                <td>2 · Nhân viên tự đánh giá</td><td>18/10/2023</td>
+                <td><span class="badge green">Đúng hạn</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết đánh giá thử việc')">
+                <td><div class="namecell"><span class="mini-av g-red">BH</span><b>Bùi Thị Hoa</b></div></td>
+                <td>3 · TL / PM đánh giá</td><td>01/09/2023</td>
+                <td><span class="badge red">Quá hạn 1 ngày</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết đánh giá thử việc')">
+                <td><div class="namecell"><span class="mini-av g-blue">NT</span><b>Nguyễn Thị Trang</b></div></td>
+                <td>5 · BGĐ phê duyệt</td><td>28/08/2023</td>
+                <td><span class="badge amber">Còn 2 ngày</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: GIA HẠN HỢP ĐỒNG ======= -->
+      <section class="page" id="page-renewal">
+        <div class="page-head">
+          <div>
+            <h2>Gia hạn hợp đồng</h2>
+            <div class="page-sub">4 vòng đang xử lý · Kích hoạt tự động 45 ngày trước khi hết hạn HĐLĐ</div>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <div class="step done"><div class="step-dot">✓</div><div class="step-name">Kích hoạt đánh giá</div><div class="step-meta">Hệ thống</div></div>
+          <div class="step active"><div class="step-line"></div><div class="step-dot">2</div><div class="step-name">Tự đánh giá & KH phát triển</div><div class="step-meta">SLA 3 ngày</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">3</div><div class="step-name">TL / PM / HR đánh giá</div><div class="step-meta">SLA 3 ngày</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">4</div><div class="step-name">HR tổng hợp</div><div class="step-meta">SLA 5 ngày</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">5</div><div class="step-name">BGĐ phê duyệt</div><div class="step-meta">SLA 5 ngày</div></div>
+          <div class="step"><div class="step-line"></div><div class="step-dot">6</div><div class="step-name">Tái ký / Không tái ký</div><div class="step-meta">Thông báo</div></div>
+        </div>
+
+        <div class="tablecard">
+          <table class="dt">
+            <thead><tr><th>Nhân viên</th><th>Bước hiện tại</th><th>HĐLĐ hết hạn</th><th>Trạng thái SLA</th></tr></thead>
+            <tbody>
+              <tr onclick="notReady('Chi tiết gia hạn hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-violet">LC</span><b>Lê Hoàng Cường</b></div></td>
+                <td>2 · Tự đánh giá & KH phát triển</td><td>20/01/2026</td>
+                <td><span class="badge teal">Còn 2 ngày</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết gia hạn hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-indigo">HE</span><b>Hoàng Văn Em</b></div></td>
+                <td>3 · TL / PM / HR đánh giá</td><td>02/02/2026</td>
+                <td><span class="badge green">Đúng hạn</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết gia hạn hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-green">ĐH</span><b>Đặng Văn Hải</b></div></td>
+                <td>5 · BGĐ phê duyệt</td><td>10/04/2026</td>
+                <td><span class="badge amber">Còn 3 ngày</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết gia hạn hợp đồng')">
+                <td><div class="namecell"><span class="mini-av g-red">BH</span><b>Bùi Thị Hoa</b></div></td>
+                <td>4 · HR tổng hợp</td><td>01/02/2026</td>
+                <td><span class="badge red">Quá hạn 2 ngày</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: CHI TIẾT NHÂN VIÊN ======= -->
+      <section class="page" id="page-emp-detail">
+        <div class="ep-wrap">
+          <div class="ep-photo">
+            <button class="ep-back" onclick="showPage('profile', document.getElementById('nav-profile'))"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+          </div>
+          <div class="ep-overlay">
+            <div class="ep-avwrap">
+              <span class="ep-av g-teal" id="ep-av">TB</span>
+              <span class="ep-av-edit" onclick="notReady('Đổi ảnh đại diện')"><svg viewBox="0 0 24 24"><path d="M4 7h2.5l1.2-2h8.6l1.2 2H20a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
+            </div>
+            <div class="ep-id-block">
+              <div class="ep-name" id="ep-name">Trần Thị Bích</div>
+              <div class="ep-code" id="ep-code">NV-0002</div>
+            </div>
+            <div class="ep-facts">
+              <div class="ep-fact"><label>Đơn vị công tác</label><div id="ep-dept">Phòng Kỹ thuật</div></div>
+              <div class="ep-fact"><label>Ngày thử việc</label><div id="ep-joined">05/06/2023</div></div>
+              <div class="ep-fact"><label>Ngày chính thức</label><div id="ep-official">—</div></div>
+              <div class="ep-fact"><label>Ngày sinh</label><div>14/02/1998</div></div>
+              <div class="ep-fact"><label>ĐT di động</label><div id="ep-phone">0912 345 678</div></div>
+              <div class="ep-fact"><label>Email cơ quan</label><div id="ep-email">bich.tran@appscyclone.com</div></div>
+            </div>
+            <div class="ep-actions">
+              <button class="btn" onclick="notReady('Sửa hồ sơ')"><svg viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2 2 0 000-2.8l-1.7-1.7a2 2 0 00-2.8 0L3.5 15.5V20z"/></svg> Sửa</button>
+              <button class="btn" onclick="notReady('Thêm tùy chọn')" style="padding:9px 12px">⋯</button>
+            </div>
+          </div>
+
+          <div class="ep-body">
+            <aside class="epnav">
+              <div class="f-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Tìm kiếm"></div>
+              <button class="epnav-item on" onclick="epJump(this,'ep-sec-basic')">Thông tin cơ bản</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-contact')">Thông tin liên hệ</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-job')">Thông tin công việc</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-family')">Thông tin gia đình</button>
+              <button class="epnav-item" onclick="notReady('Thông tin chính trị, quân sự, y tế')">Thông tin chính trị, quân sự, y tế</button>
+              <button class="epnav-item" onclick="notReady('Thông tin tiêm chủng')">Thông tin tiêm chủng</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-salary')">Lịch sử chi trả lương</button>
+              <button class="epnav-item" onclick="notReady('Thông tin trang phục')">Thông tin trang phục</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-bank')">Thông tin tài khoản</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-contract')">Hợp đồng lao động</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-history')">Quá trình công tác</button>
+              <button class="epnav-item" onclick="notReady('Kiêm nhiệm')">Kiêm nhiệm</button>
+              <button class="epnav-item" onclick="notReady('Quá trình tham gia bảo hiểm')">Quá trình tham gia bảo hiểm</button>
+              <button class="epnav-item" onclick="notReady('Quy hoạch')">Quy hoạch</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-docs')">Tài liệu đính kèm</button>
+              <button class="epnav-item" onclick="epJump(this,'ep-sec-log')">Lịch sử thay đổi</button>
+            </aside>
+
+            <div class="ep-content">
+
+              <div class="acc open" id="ep-sec-basic">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Thông tin cơ bản <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="ep-sub">Thông tin chung</div>
+                  <div class="fgrid">
+                    <div class="f"><label>Mã nhân viên</label><div id="f-code">NV-0002</div></div>
+                    <div class="f"><label>Tình trạng hôn nhân</label><div>Chưa kết hôn</div></div>
+                    <div class="f"><label>Họ và tên</label><div id="f-fullname">Trần Thị Bích</div></div>
+                    <div class="f"><label>Mã số thuế cá nhân</label><div>0123456789</div></div>
+                    <div class="f"><label>Giới tính</label><div>Nữ</div></div>
+                    <div class="f"><label>Dân tộc</label><div>Kinh</div></div>
+                    <div class="f"><label>Ngày sinh</label><div>14/02/1998</div></div>
+                    <div class="f"><label>Tôn giáo</label><div>Không</div></div>
+                    <div class="f"><label>Nơi sinh</label><div>Hải Phòng</div></div>
+                    <div class="f"><label>Quốc tịch</label><div>Việt Nam</div></div>
+                    <div class="f"><label>Nguyên quán</label><div>Hải Phòng</div></div>
+                  </div>
+                  <div class="ep-sub">CMND / Thẻ căn cước / Hộ chiếu</div>
+                  <div class="fgrid">
+                    <div class="f"><label>Số CCCD</label><div>031198012345</div></div>
+                    <div class="f"><label>Số Hộ chiếu</label><div>C1234567</div></div>
+                    <div class="f"><label>Ngày cấp (CCCD)</label><div>10/03/2020</div></div>
+                    <div class="f"><label>Ngày cấp Hộ chiếu</label><div>20/11/2018</div></div>
+                    <div class="f"><label>Nơi cấp</label><div>Cục CS QLHC về TTXH</div></div>
+                    <div class="f"><label>Nơi cấp Hộ chiếu</label><div>Cục Quản lý XNC</div></div>
+                    <div class="f"><label>Ngày hết hạn Hộ chiếu</label><div>20/11/2028</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-contact">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Thông tin liên hệ <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="fgrid">
+                    <div class="f"><label>Số điện thoại</label><div id="f-phone">0912 345 678</div></div>
+                    <div class="f"><label>Email cá nhân</label><div>bichtran98@gmail.com</div></div>
+                    <div class="f"><label>Email công ty</label><div id="f-email">bich.tran@appscyclone.com</div></div>
+                    <div class="f"><label>Biển số xe</label><div>29A1-234.56</div></div>
+                    <div class="f"><label>Địa chỉ thường trú</label><div>Q. Hải An, Hải Phòng</div></div>
+                    <div class="f"><label>Địa chỉ tạm trú</label><div>Q. Cầu Giấy, Hà Nội</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-job">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Thông tin công việc <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="fgrid">
+                    <div class="f"><label>Đơn vị công tác</label><div id="f-dept">Phòng Kỹ thuật</div></div>
+                    <div class="f"><label>Trình độ chuyên môn</label><div>Đại học</div></div>
+                    <div class="f"><label>Chức danh</label><div id="f-title">Lập trình viên</div></div>
+                    <div class="f"><label>Chuyên ngành</label><div>Kỹ thuật phần mềm</div></div>
+                    <div class="f"><label>Ngày vào làm</label><div id="f-joined">05/06/2023</div></div>
+                    <div class="f"><label>Trường đào tạo</label><div>ĐH Bách Khoa Hà Nội</div></div>
+                    <div class="f"><label>Ngày vào làm chính thức</label><div id="f-official">—</div></div>
+                    <div class="f"><label>Mã số BHXH</label><div>0123456789</div></div>
+                    <div class="f"><label>Trạng thái làm việc</label><div id="f-status">Đang thử việc</div></div>
+                    <div class="f"><label>Ngày nghỉ việc</label><div>—</div></div>
+                    <div class="f" style="grid-column:1/-1"><label>Lý do nghỉ việc</label><div>—</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-family">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Thông tin gia đình <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="ep-sub">Người thân</div>
+                  <div class="fam-row"><span>Trần Văn Long — Bố</span><span>0987 001 122</span></div>
+                  <div class="fam-row"><span>Nguyễn Thị Hạnh — Mẹ</span><span>0987 003 344</span></div>
+                  <div class="ep-sub">Con của nhân viên</div>
+                  <div class="fam-row"><span>Chưa cập nhật</span><span>—</span></div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-salary">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Lịch sử chi trả lương <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="tablecard" style="margin-bottom:20px">
+                    <table class="dt">
+                      <thead><tr><th>Kỳ lương</th><th>Mức lương</th><th>Ngày hiệu lực</th><th>Quyết định</th></tr></thead>
+                      <tbody>
+                        <tr><td>07/2023</td><td>9.500.000 đ</td><td>05/06/2023</td><td>Lương thử việc</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-bank">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Thông tin tài khoản <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="fgrid">
+                    <div class="f"><label>Ngân hàng</label><div>Vietcombank</div></div>
+                    <div class="f"><label>Chủ tài khoản</label><div>TRAN THI BICH</div></div>
+                    <div class="f"><label>Số tài khoản</label><div>0491 000 123456</div></div>
+                    <div class="f"><label>Chi nhánh</label><div>Hải Phòng</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-contract">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Hợp đồng lao động <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="tablecard" style="margin-bottom:20px">
+                    <table class="dt">
+                      <thead><tr><th>Loại hợp đồng</th><th>Ngày bắt đầu</th><th>Ngày hết hạn</th><th>Trạng thái</th></tr></thead>
+                      <tbody>
+                        <tr onclick="notReady('Chi tiết hợp đồng')"><td>Hợp đồng thử việc</td><td>05/06/2023</td><td>05/09/2023</td><td><span class="badge amber">Sắp hết hạn · 12 ngày</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-history">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Quá trình công tác <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="log-row"><b>05/06/2023</b> — Vào làm vị trí Lập trình viên, Phòng Kỹ thuật (thử việc)</div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-docs">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Tài liệu đính kèm <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="doc-row"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V8.5z"/><path d="M14 3.5v5h5"/></svg><span>HDTV_TranThiBich_2023.pdf</span><a href="#" onclick="event.stopPropagation();notReady('Tải xuống')">Tải xuống</a></div>
+                  <div class="doc-row"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V8.5z"/><path d="M14 3.5v5h5"/></svg><span>CCCD_TranThiBich.pdf</span><a href="#" onclick="event.stopPropagation();notReady('Tải xuống')">Tải xuống</a></div>
+                  <div class="doc-row"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V8.5z"/><path d="M14 3.5v5h5"/></svg><span>PhieuThongTinCaNhan_TranThiBich.pdf</span><a href="#" onclick="event.stopPropagation();notReady('Tải xuống')">Tải xuống</a></div>
+                </div>
+              </div>
+
+              <div class="acc" id="ep-sec-log">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Lịch sử thay đổi <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="log-row">
+                    <b>HR — Nguyễn Thị Hằng</b> đã cập nhật <b>Số điện thoại</b>
+                    <div class="log-diff"><s>0901 234 567</s><em>0912 345 678</em></div>
+                    <div class="log-time">10/08/2026 · 14:32</div>
+                  </div>
+                  <div class="log-row">
+                    <b>HR — Nguyễn Thị Hằng</b> đã tạo hồ sơ nhân viên
+                    <div class="log-time">05/06/2023 · 09:10</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ================= SCREEN 3 — TUYỂN DỤNG ================= -->
+<div class="screen" id="screen-recruit">
+  <div class="app">
+    <aside class="side">
+      <button class="back-btn" onclick="go('home')">
+        <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg> Tất cả phân hệ
+      </button>
+      <div class="side-label">Tuyển dụng</div>
+      <nav class="nav">
+        <button class="nav-item on" data-nav onclick="showPage('jobs',this)"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h4"/></svg> Tin tuyển dụng <span class="nav-badge gr">5</span></button>
+        <button class="nav-item" data-nav onclick="showPage('candidates',this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.2 6-5.2s6 1.9 6 5.2"/><path d="M16 6.5a3.2 3.2 0 010 6.2M18 20c0-2.6-1-4.2-2.6-5"/></svg> Ứng viên <span class="nav-badge">8</span></button>
+        <button class="nav-item" data-nav onclick="showPage('calendar',this)"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.2"/><path d="M3.5 9.5h17M8 3v3M16 3v3"/></svg> Lịch <span class="nav-badge">3</span></button>
+        <button class="nav-item" data-nav onclick="showPage('talent',this)"><svg viewBox="0 0 24 24"><path d="M4 19.5V6a2 2 0 012-2h9l5 5v10.5a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M15 4v5h5"/></svg> Kho tiềm năng <span class="nav-badge gr">14</span></button>
+        <button class="nav-item" data-nav onclick="showPage('rreports',this)"><svg viewBox="0 0 24 24"><path d="M4 20V10M11 20V4M18 20v-7"/></svg> Báo cáo</button>
+        <button class="nav-item" data-nav onclick="showPage('rsettings',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.6 7.6 0 000-2l2-1.6-2-3.4-2.4.6a7.6 7.6 0 00-1.7-1l-.4-2.6h-4l-.4 2.6a7.6 7.6 0 00-1.7 1l-2.4-.6-2 3.4L6.4 11a7.6 7.6 0 000 2l-2 1.6 2 3.4 2.4-.6a7.6 7.6 0 001.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 001.7-1l2.4.6 2-3.4z"/></svg> Cài đặt</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <!-- ======= PAGE: TIN TUYỂN DỤNG ======= -->
+      <section class="page active" id="page-jobs">
+        <div class="page-head">
+          <div>
+            <h2>Tin tuyển dụng</h2>
+            <div class="page-sub">5 yêu cầu tuyển dụng · TL khởi tạo → BGĐ phê duyệt</div>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" onclick="notReady('Tạo yêu cầu tuyển dụng')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Tạo yêu cầu tuyển dụng</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="f-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Tìm theo vị trí, phòng ban..."></div>
+          <div class="select">Tất cả trạng thái <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+
+        <div class="tablecard">
+          <table class="dt">
+            <thead><tr><th>Vị trí tuyển dụng</th><th>Phòng ban</th><th>Người yêu cầu (TL)</th><th>Số lượng</th><th>Ngày tạo</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr onclick="notReady('Chi tiết yêu cầu tuyển dụng')">
+                <td><b>Lập trình viên Backend (PHP/Laravel)</b></td><td>Phòng Kỹ thuật</td><td>Hoàng Văn Em</td><td>2</td><td>20/07/2026</td>
+                <td><span class="badge teal">Đang tuyển</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết yêu cầu tuyển dụng')">
+                <td><b>Chuyên viên Kinh doanh</b></td><td>Phòng Kinh doanh</td><td>Đặng Văn Hải</td><td>3</td><td>15/07/2026</td>
+                <td><span class="badge teal">Đang tuyển</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết yêu cầu tuyển dụng')">
+                <td><b>Chuyên viên Nhân sự (Tuyển dụng)</b></td><td>Phòng Nhân sự</td><td>Lê Hoàng Cường</td><td>1</td><td>01/08/2026</td>
+                <td><span class="badge amber">Chờ duyệt BGĐ</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết yêu cầu tuyển dụng')">
+                <td><b>QA Engineer</b></td><td>Phòng Kỹ thuật</td><td>Hoàng Văn Em</td><td>1</td><td>10/06/2026</td>
+                <td><span class="badge green">Đã đóng · Tuyển đủ</span></td>
+              </tr>
+              <tr onclick="notReady('Chi tiết yêu cầu tuyển dụng')">
+                <td><b>Kế toán tổng hợp</b></td><td>Phòng Kế toán</td><td>Phạm Thị Dung</td><td>1</td><td>25/07/2026</td>
+                <td><span class="badge red">BGĐ từ chối</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: ỨNG VIÊN (KANBAN) ======= -->
+      <section class="page" id="page-candidates">
+        <div class="page-head">
+          <div>
+            <h2>Ứng viên</h2>
+            <div class="page-sub">8 ứng viên đang trong pipeline · Kéo theo trạng thái xử lý</div>
+          </div>
+          <div class="page-actions">
+            <button class="btn" onclick="notReady('Bộ lọc vị trí')"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Lọc theo vị trí</button>
+            <button class="btn btn-primary" onclick="notReady('Tải CV lên')"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg> Tải CV lên (AI đọc CV)</button>
+          </div>
+        </div>
+
+        <div class="viewtabs">
+          <button class="viewtab on" id="tab-cv-table" onclick="setCandView('table',this)">📋 Bảng sàng lọc CV</button>
+          <button class="viewtab" id="tab-cv-kanban" onclick="setCandView('kanban',this)">🗂 Kanban pipeline</button>
+        </div>
+
+        <!-- ==== TABLE VIEW: CV screening ==== -->
+        <div id="cv-table-view">
+          <div class="alert-bar" style="background:#F0FBFC;border-color:rgba(0,156,168,.3);color:var(--ac-teal-600)">
+            <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span>AI đã đọc CV và tự động điền thông tin ứng viên, tính <b>Matching Score</b> so với JD. Bản demo dùng dữ liệu mẫu — chưa gọi AI thật.</span>
+          </div>
+          <div class="tablecard">
+            <table class="dt">
+              <thead><tr><th>Ứng viên</th><th>Email</th><th>SĐT</th><th>Vị trí ứng tuyển</th><th>Ngày ứng tuyển</th><th>Mức độ phù hợp</th><th>Kỹ năng đáp ứng / thiếu</th></tr></thead>
+              <tbody id="cv-tbody">
+                <tr onclick="openCV(this)" data-name="Đỗ Minh Khôi" data-id="UV-0012" data-role="Lập trình viên Backend" data-score="88" data-source="LinkedIn" data-applied="05/08/2026" data-status="CV mới" data-color="g-blue" data-init="ĐK" data-phone="0901 222 333" data-email="khoi.do@gmail.com" data-exp="5 năm" data-lang="Tiếng Anh — Đạt" data-skillsok="PHP,Laravel,MySQL,Git" data-skillsno="Docker">
+                  <td><div class="namecell"><span class="mini-av g-blue">ĐK</span><b>Đỗ Minh Khôi</b></div></td>
+                  <td>khoi.do@gmail.com</td><td>0901 222 333</td><td>Lập trình viên Backend</td><td>05/08/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:88%;background:var(--green)"></div></div><span class="scorebar-val">88%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">PHP</span><span class="tag ok">Laravel</span><span class="tag ok">MySQL</span><span class="tag ok">Git</span><span class="tag no">Docker</span></td>
+                </tr>
+                <tr onclick="openCV(this)" data-name="Ngô Thị Lan" data-id="UV-0013" data-role="Lập trình viên Backend" data-score="76" data-source="TopCV" data-applied="03/08/2026" data-status="Sàng lọc" data-color="g-pink" data-init="NL" data-phone="0912 333 444" data-email="lan.ngo@gmail.com" data-exp="3 năm" data-lang="Tiếng Anh — Cơ bản" data-skillsok="PHP,MySQL,Git" data-skillsno="Laravel,Docker">
+                  <td><div class="namecell"><span class="mini-av g-pink">NL</span><b>Ngô Thị Lan</b></div></td>
+                  <td>lan.ngo@gmail.com</td><td>0912 333 444</td><td>Lập trình viên Backend</td><td>03/08/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:76%;background:var(--amber)"></div></div><span class="scorebar-val">76%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">PHP</span><span class="tag ok">MySQL</span><span class="tag ok">Git</span><span class="tag no">Laravel</span><span class="tag no">Docker</span></td>
+                </tr>
+                <tr onclick="openCV(this)" data-name="Trịnh Văn Nam" data-id="UV-0014" data-role="Lập trình viên Backend" data-score="92" data-source="Giới thiệu nội bộ" data-applied="29/07/2026" data-status="Phỏng vấn" data-color="g-indigo" data-init="TN" data-phone="0923 444 555" data-email="nam.trinh@gmail.com" data-exp="4 năm" data-lang="Tiếng Anh — Đạt" data-skillsok="PHP,Laravel,MySQL,REST API,Git" data-skillsno="Docker">
+                  <td><div class="namecell"><span class="mini-av g-indigo">TN</span><b>Trịnh Văn Nam</b></div></td>
+                  <td>nam.trinh@gmail.com</td><td>0923 444 555</td><td>Lập trình viên Backend</td><td>29/07/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:92%;background:var(--green)"></div></div><span class="scorebar-val">92%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">PHP</span><span class="tag ok">Laravel</span><span class="tag ok">MySQL</span><span class="tag ok">REST API</span><span class="tag ok">Git</span><span class="tag no">Docker</span></td>
+                </tr>
+                <tr onclick="openCV(this)" data-name="Phan Thị Oanh" data-id="UV-0015" data-role="Chuyên viên Kinh doanh" data-score="81" data-source="Facebook" data-applied="20/07/2026" data-status="Trình BGĐ" data-color="g-orange" data-init="PO" data-phone="0934 555 666" data-email="oanh.phan@gmail.com" data-exp="3 năm" data-lang="Tiếng Anh — Cơ bản" data-skillsok="Sales B2B,CRM,Đàm phán" data-skillsno="Tiếng Anh">
+                  <td><div class="namecell"><span class="mini-av g-orange">PO</span><b>Phan Thị Oanh</b></div></td>
+                  <td>oanh.phan@gmail.com</td><td>0934 555 666</td><td>Chuyên viên Kinh doanh</td><td>20/07/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:81%;background:var(--ac-teal)"></div></div><span class="scorebar-val">81%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">Sales B2B</span><span class="tag ok">CRM</span><span class="tag ok">Đàm phán</span><span class="tag no">Tiếng Anh</span></td>
+                </tr>
+                <tr onclick="openCV(this)" data-name="Vương Đức Phúc" data-id="UV-0016" data-role="Chuyên viên Kinh doanh" data-score="95" data-source="TopCV" data-applied="15/07/2026" data-status="Offer" data-color="g-green" data-init="VP" data-phone="0945 666 777" data-email="phuc.vuong@gmail.com" data-exp="5 năm" data-lang="Tiếng Anh — Đạt" data-skillsok="Sales B2B,CRM,Đàm phán,Tiếng Anh" data-skillsno="">
+                  <td><div class="namecell"><span class="mini-av g-green">VP</span><b>Vương Đức Phúc</b></div></td>
+                  <td>phuc.vuong@gmail.com</td><td>0945 666 777</td><td>Chuyên viên Kinh doanh</td><td>15/07/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:95%;background:var(--green)"></div></div><span class="scorebar-val">95%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">Sales B2B</span><span class="tag ok">CRM</span><span class="tag ok">Đàm phán</span><span class="tag ok">Tiếng Anh</span></td>
+                </tr>
+                <tr onclick="openCV(this)" data-name="Lý Thị Quỳnh" data-id="UV-0011" data-role="Lập trình viên Backend" data-score="70" data-source="LinkedIn" data-applied="10/07/2026" data-status="Đã nhận việc" data-color="g-teal" data-init="LQ" data-phone="0956 777 888" data-email="quynh.ly@gmail.com" data-exp="2 năm" data-lang="Tiếng Anh — Cơ bản" data-skillsok="PHP,MySQL" data-skillsno="Laravel,REST API,Docker">
+                  <td><div class="namecell"><span class="mini-av g-teal">LQ</span><b>Lý Thị Quỳnh</b></div></td>
+                  <td>quynh.ly@gmail.com</td><td>0956 777 888</td><td>Lập trình viên Backend</td><td>10/07/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:70%;background:var(--amber)"></div></div><span class="scorebar-val">70%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">PHP</span><span class="tag ok">MySQL</span><span class="tag no">Laravel</span><span class="tag no">REST API</span><span class="tag no">Docker</span></td>
+                </tr>
+                <tr onclick="openCV(this)" data-name="Đinh Văn Sơn" data-id="UV-0017" data-role="Chuyên viên Kinh doanh" data-score="45" data-source="TopCV" data-applied="18/07/2026" data-status="Từ chối · Rớt CV" data-color="g-red" data-init="ĐS" data-phone="0967 888 999" data-email="son.dinh@gmail.com" data-exp="&lt; 1 năm" data-lang="Tiếng Anh — Chưa đạt" data-skillsok="CRM" data-skillsno="Sales B2B,Đàm phán,Tiếng Anh">
+                  <td><div class="namecell"><span class="mini-av g-red">ĐS</span><b>Đinh Văn Sơn</b></div></td>
+                  <td>son.dinh@gmail.com</td><td>0967 888 999</td><td>Chuyên viên Kinh doanh</td><td>18/07/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:45%;background:var(--red)"></div></div><span class="scorebar-val">45%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">CRM</span><span class="tag no">Sales B2B</span><span class="tag no">Đàm phán</span><span class="tag no">Tiếng Anh</span></td>
+                </tr>
+                <tr onclick="openCV(this)" data-name="Bùi Thị Tâm" data-id="UV-0018" data-role="Lập trình viên Backend" data-score="55" data-source="Giới thiệu nội bộ" data-applied="22/07/2026" data-status="Từ chối · Rớt phỏng vấn" data-color="g-violet" data-init="BT" data-phone="0978 999 000" data-email="tam.bui@gmail.com" data-exp="1 năm" data-lang="Tiếng Anh — Cơ bản" data-skillsok="PHP,Git" data-skillsno="Laravel,MySQL,Docker">
+                  <td><div class="namecell"><span class="mini-av g-violet">BT</span><b>Bùi Thị Tâm</b></div></td>
+                  <td>tam.bui@gmail.com</td><td>0978 999 000</td><td>Lập trình viên Backend</td><td>22/07/2026</td>
+                  <td><div class="scorebar-wrap"><div class="scorebar-track"><div class="scorebar-fill" style="width:55%;background:var(--red)"></div></div><span class="scorebar-val">55%</span></div></td>
+                  <td style="white-space:normal"><span class="tag ok">PHP</span><span class="tag ok">Git</span><span class="tag no">Laravel</span><span class="tag no">MySQL</span><span class="tag no">Docker</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==== KANBAN VIEW: pipeline ==== -->
+        <div class="kanban" id="cv-kanban-view" style="display:none">
+          <div class="kanban-col">
+            <div class="kanban-col-h"><h4>CV mới</h4><span class="kanban-count">1</span></div>
+            <div class="kcard" onclick="openCand(this)" data-name="Đỗ Minh Khôi" data-id="UV-0012" data-role="Lập trình viên Backend" data-score="88" data-source="LinkedIn" data-applied="05/08/2026" data-status="CV mới" data-badge="teal" data-color="g-blue" data-init="ĐK" data-phone="0901 222 333" data-email="khoi.do@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-blue">ĐK</span><span class="kcard-name">Đỗ Minh Khôi</span></div>
+              <div class="kcard-role">Lập trình viên Backend</div>
+              <div class="kcard-foot"><span class="kcard-score teal">88% phù hợp</span><span class="kcard-date">05/08</span></div>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-h"><h4>Sàng lọc</h4><span class="kanban-count">1</span></div>
+            <div class="kcard" onclick="openCand(this)" data-name="Ngô Thị Lan" data-id="UV-0013" data-role="Lập trình viên Backend" data-score="76" data-source="TopCV" data-applied="03/08/2026" data-status="Sàng lọc" data-badge="amber" data-color="g-pink" data-init="NL" data-phone="0912 333 444" data-email="lan.ngo@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-pink">NL</span><span class="kcard-name">Ngô Thị Lan</span></div>
+              <div class="kcard-role">Lập trình viên Backend</div>
+              <div class="kcard-foot"><span class="kcard-score amber">76% phù hợp</span><span class="kcard-date">03/08</span></div>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-h"><h4>Phỏng vấn</h4><span class="kanban-count">1</span></div>
+            <div class="kcard" onclick="openCand(this)" data-name="Trịnh Văn Nam" data-id="UV-0014" data-role="Lập trình viên Backend" data-score="92" data-source="Giới thiệu nội bộ" data-applied="29/07/2026" data-status="Phỏng vấn" data-badge="teal" data-color="g-indigo" data-init="TN" data-phone="0923 444 555" data-email="nam.trinh@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-indigo">TN</span><span class="kcard-name">Trịnh Văn Nam</span></div>
+              <div class="kcard-role">Lập trình viên Backend</div>
+              <div class="kcard-foot"><span class="kcard-score green">92% phù hợp</span><span class="kcard-date">13/08 · 14:00</span></div>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-h"><h4>Trình BGĐ</h4><span class="kanban-count">1</span></div>
+            <div class="kcard" onclick="openCand(this)" data-name="Phan Thị Oanh" data-id="UV-0015" data-role="Chuyên viên Kinh doanh" data-score="81" data-source="Facebook" data-applied="20/07/2026" data-status="Trình BGĐ" data-badge="violet" data-color="g-orange" data-init="PO" data-phone="0934 555 666" data-email="oanh.phan@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-orange">PO</span><span class="kcard-name">Phan Thị Oanh</span></div>
+              <div class="kcard-role">Chuyên viên Kinh doanh</div>
+              <div class="kcard-foot"><span class="kcard-score teal">81% phù hợp</span><span class="kcard-date">Chờ duyệt</span></div>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-h"><h4>Offer</h4><span class="kanban-count">1</span></div>
+            <div class="kcard" onclick="openCand(this)" data-name="Vương Đức Phúc" data-id="UV-0016" data-role="Chuyên viên Kinh doanh" data-score="95" data-source="TopCV" data-applied="15/07/2026" data-status="Offer" data-badge="green" data-color="g-green" data-init="VP" data-phone="0945 666 777" data-email="phuc.vuong@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-green">VP</span><span class="kcard-name">Vương Đức Phúc</span></div>
+              <div class="kcard-role">Chuyên viên Kinh doanh</div>
+              <div class="kcard-foot"><span class="kcard-score green">95% phù hợp</span><span class="kcard-date">Đã gửi 08/08</span></div>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-h"><h4>Đã nhận việc</h4><span class="kanban-count">1</span></div>
+            <div class="kcard" onclick="openCand(this)" data-name="Lý Thị Quỳnh" data-id="UV-0011" data-role="Lập trình viên Backend" data-score="70" data-source="LinkedIn" data-applied="10/07/2026" data-status="Đã nhận việc" data-badge="green" data-color="g-teal" data-init="LQ" data-phone="0956 777 888" data-email="quynh.ly@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-teal">LQ</span><span class="kcard-name">Lý Thị Quỳnh</span></div>
+              <div class="kcard-role">Lập trình viên Backend</div>
+              <div class="kcard-foot"><span class="kcard-score amber">70% phù hợp</span><span class="kcard-date">Accept 01/08</span></div>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-h"><h4>Từ chối</h4><span class="kanban-count">2</span></div>
+            <div class="kcard" onclick="openCand(this)" data-name="Đinh Văn Sơn" data-id="UV-0017" data-role="Chuyên viên Kinh doanh" data-score="45" data-source="TopCV" data-applied="18/07/2026" data-status="Từ chối · Rớt CV" data-badge="red" data-color="g-red" data-init="ĐS" data-phone="0967 888 999" data-email="son.dinh@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-red">ĐS</span><span class="kcard-name">Đinh Văn Sơn</span></div>
+              <div class="kcard-role">Chuyên viên Kinh doanh</div>
+              <div class="kcard-foot"><span class="kcard-score red">45% phù hợp</span><span class="kcard-date">Rớt CV</span></div>
+            </div>
+            <div class="kcard" onclick="openCand(this)" data-name="Bùi Thị Tâm" data-id="UV-0018" data-role="Lập trình viên Backend" data-score="55" data-source="Giới thiệu nội bộ" data-applied="22/07/2026" data-status="Từ chối · Rớt phỏng vấn" data-badge="red" data-color="g-violet" data-init="BT" data-phone="0978 999 000" data-email="tam.bui@gmail.com">
+              <div class="kcard-top"><span class="kcard-av g-violet">BT</span><span class="kcard-name">Bùi Thị Tâm</span></div>
+              <div class="kcard-role">Lập trình viên Backend</div>
+              <div class="kcard-foot"><span class="kcard-score red">55% phù hợp</span><span class="kcard-date">Rớt PV</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: CHI TIẾT ỨNG VIÊN ======= -->
+      <section class="page" id="page-candidate-detail">
+        <div class="ep-wrap">
+          <div class="ep-photo" style="background:linear-gradient(120deg,#2a1b3d 0%,#4a2f6e 40%,#7a5af8 75%,#b6a3ff 100%)">
+            <button class="ep-back" onclick="showPage('candidates', document.querySelector('#screen-recruit [data-nav]:nth-of-type(2)'))"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+          </div>
+          <div class="ep-overlay">
+            <div class="ep-avwrap">
+              <span class="ep-av g-indigo" id="cd-av">TN</span>
+            </div>
+            <div class="ep-id-block">
+              <div class="ep-name" id="cd-name">Trịnh Văn Nam</div>
+              <div class="ep-code" id="cd-code">UV-0014 · <span id="cd-status">Phỏng vấn</span></div>
+            </div>
+            <div class="ep-facts">
+              <div class="ep-fact"><label>Vị trí ứng tuyển</label><div id="cd-role">Lập trình viên Backend</div></div>
+              <div class="ep-fact"><label>Nguồn</label><div id="cd-source">Giới thiệu nội bộ</div></div>
+              <div class="ep-fact"><label>Ngày nộp CV</label><div id="cd-applied">29/07/2026</div></div>
+              <div class="ep-fact"><label>Điện thoại</label><div id="cd-phone">0923 444 555</div></div>
+              <div class="ep-fact"><label>Email</label><div id="cd-email">nam.trinh@gmail.com</div></div>
+              <div class="ep-fact"><label>Matching Score</label><div id="cd-score">92%</div></div>
+            </div>
+            <div class="ep-actions">
+              <button class="btn" onclick="notReady('Mời phỏng vấn / Chuyển bước')"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Chuyển bước</button>
+              <button class="btn" onclick="notReady('Từ chối ứng viên')" style="color:var(--red)">Từ chối</button>
+            </div>
+          </div>
+
+          <div class="ep-body">
+            <aside class="epnav">
+              <button class="epnav-item on" onclick="epJump(this,'cd-sec-info')">Thông tin ứng viên</button>
+              <button class="epnav-item" onclick="epJump(this,'cd-sec-cv')">CV & Matching Score</button>
+              <button class="epnav-item" onclick="epJump(this,'cd-sec-isms')">Phiếu đồng ý ISMS</button>
+              <button class="epnav-item" onclick="epJump(this,'cd-sec-interview')">Lịch phỏng vấn</button>
+              <button class="epnav-item" onclick="epJump(this,'cd-sec-eval')">Đánh giá phỏng vấn</button>
+              <button class="epnav-item" onclick="epJump(this,'cd-sec-timeline')">Lịch sử trạng thái</button>
+            </aside>
+
+            <div class="ep-content">
+              <div class="acc open" id="cd-sec-info">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Thông tin ứng viên <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="fgrid">
+                    <div class="f"><label>Họ và tên</label><div>Trịnh Văn Nam</div></div>
+                    <div class="f"><label>Vị trí ứng tuyển</label><div>Lập trình viên Backend</div></div>
+                    <div class="f"><label>Điện thoại</label><div>0923 444 555</div></div>
+                    <div class="f"><label>Người giới thiệu</label><div>Hoàng Văn Em (Trưởng nhóm QA)</div></div>
+                    <div class="f"><label>Email</label><div>nam.trinh@gmail.com</div></div>
+                    <div class="f"><label>Người phụ trách (HR)</label><div>Lê Hoàng Cường</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="cd-sec-cv">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">CV & Matching Score <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="doc-row"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V8.5z"/><path d="M14 3.5v5h5"/></svg><span>CV_TrinhVanNam_Backend.pdf</span><a href="#" onclick="event.stopPropagation();notReady('Xem CV')">Xem CV</a></div>
+                  <div class="ep-sub">Điểm phù hợp với JD: 92%</div>
+                  <div class="fgrid">
+                    <div class="f"><label>Kỹ năng đáp ứng</label><div>PHP, Laravel, MySQL, REST API, Git (5/6)</div></div>
+                    <div class="f"><label>Kỹ năng chưa đáp ứng</label><div>Docker (1/6)</div></div>
+                    <div class="f"><label>Số năm kinh nghiệm</label><div>4 năm (yêu cầu ≥ 3 năm)</div></div>
+                    <div class="f"><label>Ngoại ngữ</label><div>Tiếng Anh — Đạt yêu cầu</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="cd-sec-isms">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Phiếu đồng ý ISMS <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="fgrid">
+                    <div class="f"><label>Trạng thái đồng ý</label><div>Đã đồng ý (tick trong email mời phỏng vấn)</div></div>
+                    <div class="f"><label>Thời điểm xác nhận</label><div>30/07/2026 · 09:14</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="cd-sec-interview">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Lịch phỏng vấn <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="fgrid">
+                    <div class="f"><label>Ngày giờ</label><div>13/08/2026 · 14:00</div></div>
+                    <div class="f"><label>Hình thức</label><div>Online (Google Meet)</div></div>
+                    <div class="f"><label>Người phỏng vấn</label><div>Hoàng Văn Em (TL), Lê Hoàng Cường (HR)</div></div>
+                    <div class="f"><label>Nhắc lịch</label><div>Tự động trước 20 phút (email + Teams)</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc" id="cd-sec-eval">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Đánh giá phỏng vấn <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="f" style="padding:14px 0"><label>Trạng thái</label><div>Chưa có kết quả — chờ TL/PM/HR điền biểu mẫu sau buổi phỏng vấn 13/08</div></div>
+                </div>
+              </div>
+
+              <div class="acc" id="cd-sec-timeline">
+                <button class="acc-h" onclick="this.parentElement.classList.toggle('open')">Lịch sử trạng thái <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="acc-body">
+                  <div class="log-row"><b>HR — Lê Hoàng Cường</b> chuyển trạng thái sang <b>Phỏng vấn</b>, đã gửi email mời phỏng vấn<div class="log-time">30/07/2026 · 09:00</div></div>
+                  <div class="log-row"><b>Hệ thống (AI)</b> tính điểm phù hợp 92% so với JD, tự động điền thông tin ứng viên từ CV<div class="log-time">29/07/2026 · 16:42</div></div>
+                  <div class="log-row"><b>Ứng viên</b> nộp CV qua nguồn Giới thiệu nội bộ<div class="log-time">29/07/2026 · 16:40</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: LỊCH ======= -->
+      <section class="page" id="page-calendar">
+        <div class="page-head">
+          <div>
+            <h2>Lịch phỏng vấn</h2>
+            <div class="page-sub">3 lịch sắp tới · Tự động nhắc trước 20 phút qua email/Teams</div>
+          </div>
+        </div>
+
+        <div class="agenda-day">
+          <div class="agenda-date">Thứ Năm, 13/08/2026 <span>Hôm nay</span></div>
+          <div class="agenda-item">
+            <div class="agenda-time">14:00<small>Online</small></div>
+            <div class="agenda-body">
+              <div class="agenda-title">Phỏng vấn Trịnh Văn Nam — Lập trình viên Backend</div>
+              <div class="agenda-sub">Người phỏng vấn: Hoàng Văn Em (TL), Lê Hoàng Cường (HR) · Google Meet</div>
+            </div>
+            <span class="badge teal">Sắp diễn ra</span>
+          </div>
+        </div>
+
+        <div class="agenda-day">
+          <div class="agenda-date">Thứ Sáu, 14/08/2026</div>
+          <div class="agenda-item">
+            <div class="agenda-time">09:30<small>Offline</small></div>
+            <div class="agenda-body">
+              <div class="agenda-title">Phỏng vấn Ngô Thị Lan — Lập trình viên Backend</div>
+              <div class="agenda-sub">Người phỏng vấn: Hoàng Văn Em (TL) · Phòng họp A, Tầng 5</div>
+            </div>
+            <span class="badge amber">Chưa xác nhận ISMS</span>
+          </div>
+        </div>
+
+        <div class="agenda-day">
+          <div class="agenda-date">Thứ Hai, 17/08/2026</div>
+          <div class="agenda-item">
+            <div class="agenda-time">10:00<small>Online</small></div>
+            <div class="agenda-body">
+              <div class="agenda-title">Phỏng vấn vòng 2 Vương Đức Phúc — Chuyên viên Kinh doanh</div>
+              <div class="agenda-sub">Người phỏng vấn: Đặng Văn Hải (TL), Lê Hoàng Cường (HR) · Zoom</div>
+            </div>
+            <span class="badge green">Đã xác nhận</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: KHO TIỀM NĂNG ======= -->
+      <section class="page" id="page-talent">
+        <div class="page-head">
+          <div>
+            <h2>Kho tiềm năng</h2>
+            <div class="page-sub">14 CV đã lưu · Chỉ giữ CV của ứng viên đã đồng ý sử dụng dữ liệu (ISMS)</div>
+          </div>
+          <div class="page-actions">
+            <button class="btn" onclick="notReady('Rà soát CV chưa đồng ý ISMS')"><svg viewBox="0 0 24 24"><path d="M12 8.5v5M12 17h.01"/><path d="M10.3 3.9L2.6 17.4a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg> 2 CV cần xoá</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="f-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Tìm theo tên, kỹ năng..."></div>
+          <div class="select">Tất cả vị trí quan tâm <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+
+        <div class="tablecard">
+          <table class="dt">
+            <thead><tr><th>Ứng viên</th><th>Kỹ năng nổi bật</th><th>Vị trí phù hợp</th><th>Nguồn</th><th>Đồng ý ISMS</th></tr></thead>
+            <tbody>
+              <tr onclick="notReady('Gắn vào tin tuyển dụng')">
+                <td><div class="namecell"><span class="mini-av g-blue">HM</span><b>Huỳnh Anh Minh</b></div></td>
+                <td>ReactJS, NodeJS, TypeScript</td><td>Lập trình viên Frontend</td><td>LinkedIn</td>
+                <td><span class="badge green">Đã đồng ý</span></td>
+              </tr>
+              <tr onclick="notReady('Gắn vào tin tuyển dụng')">
+                <td><div class="namecell"><span class="mini-av g-pink">TH</span><b>Trần Bảo Hà</b></div></td>
+                <td>Content, SEO, Canva</td><td>Chuyên viên Content Marketing</td><td>TopCV</td>
+                <td><span class="badge green">Đã đồng ý</span></td>
+              </tr>
+              <tr onclick="notReady('Gắn vào tin tuyển dụng')">
+                <td><div class="namecell"><span class="mini-av g-orange">VK</span><b>Võ Gia Khánh</b></div></td>
+                <td>Java, Spring Boot, SQL</td><td>Lập trình viên Backend</td><td>Facebook</td>
+                <td><span class="badge red">Chưa đồng ý · cần xoá</span></td>
+              </tr>
+              <tr onclick="notReady('Gắn vào tin tuyển dụng')">
+                <td><div class="namecell"><span class="mini-av g-green">LP</span><b>Lâm Thảo Phương</b></div></td>
+                <td>Kế toán tổng hợp, Excel, MISA</td><td>Kế toán tổng hợp</td><td>Giới thiệu nội bộ</td>
+                <td><span class="badge green">Đã đồng ý</span></td>
+              </tr>
+              <tr onclick="notReady('Gắn vào tin tuyển dụng')">
+                <td><div class="namecell"><span class="mini-av g-red">ĐT</span><b>Đỗ Anh Tuấn</b></div></td>
+                <td>Sales B2B, CRM, Đàm phán</td><td>Chuyên viên Kinh doanh</td><td>TopCV</td>
+                <td><span class="badge red">Chưa đồng ý · cần xoá</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: BÁO CÁO ======= -->
+      <section class="page" id="page-rreports">
+        <div class="page-head">
+          <div>
+            <h2>Báo cáo tuyển dụng</h2>
+            <div class="page-sub">Dữ liệu tổng hợp quý 3/2026</div>
+          </div>
+        </div>
+
+        <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card"><div class="card-label">Thời gian tuyển trung bình</div><div class="card-val"><span class="card-num">21</span><span class="delta down">↓ 3 ngày</span></div></div>
+          <div class="card"><div class="card-label">Tỷ lệ chấp nhận Offer</div><div class="card-val"><span class="card-num">86%</span><span class="delta up">↑ 6%</span></div></div>
+          <div class="card"><div class="card-label">Chi phí tuyển dụng / vị trí</div><div class="card-val"><span class="card-num">4,2tr</span><span class="delta flat">− 0%</span></div></div>
+        </div>
+
+        <div class="row2">
+          <div class="card">
+            <div class="card-h"><h3>Funnel tuyển dụng</h3></div>
+            <div class="funnel">
+              <div class="funnel-row"><div class="funnel-label">CV nộp vào</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%;background:#2E90FA">42</div></div><div class="funnel-pct">100%</div></div>
+              <div class="funnel-row"><div class="funnel-label">Qua sàng lọc</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:62%;background:#0BA5EC">26</div></div><div class="funnel-pct">62%</div></div>
+              <div class="funnel-row"><div class="funnel-label">Phỏng vấn</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:33%;background:#009CA8">14</div></div><div class="funnel-pct">33%</div></div>
+              <div class="funnel-row"><div class="funnel-label">Nhận Offer</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:17%;background:#12B76A">7</div></div><div class="funnel-pct">17%</div></div>
+              <div class="funnel-row"><div class="funnel-label">Nhận việc</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:14%;background:#00838E">6</div></div><div class="funnel-pct">14%</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Nguồn ứng viên</h3></div>
+            <div class="srcbar-row"><div class="srcbar-label">TopCV</div><div class="srcbar-wrap"><div class="srcbar-fill" style="width:38%;background:#009CA8"></div></div><div class="srcbar-val">38%</div></div>
+            <div class="srcbar-row"><div class="srcbar-label">LinkedIn</div><div class="srcbar-wrap"><div class="srcbar-fill" style="width:27%;background:#2E90FA"></div></div><div class="srcbar-val">27%</div></div>
+            <div class="srcbar-row"><div class="srcbar-label">Giới thiệu nội bộ</div><div class="srcbar-wrap"><div class="srcbar-fill" style="width:20%;background:#7A5AF8"></div></div><div class="srcbar-val">20%</div></div>
+            <div class="srcbar-row"><div class="srcbar-label">Facebook</div><div class="srcbar-wrap"><div class="srcbar-fill" style="width:15%;background:#F670C7"></div></div><div class="srcbar-val">15%</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= PAGE: CÀI ĐẶT ======= -->
+      <section class="page" id="page-rsettings">
+        <div class="page-head">
+          <div>
+            <h2>Cài đặt tuyển dụng</h2>
+            <div class="page-sub">Template văn bản/email · SLA từng bước · Người phỏng vấn</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-h"><h3>Template văn bản & email</h3></div>
+          <div class="tablecard">
+            <table class="dt">
+              <thead><tr><th>Tên biểu mẫu</th><th>Mã template</th><th></th></tr></thead>
+              <tbody>
+                <tr onclick="notReady('Sửa template')"><td>Mô tả công việc (JD)</td><td>TL_HR_MoTaCongViec_INT_1.0</td><td><button class="btn" onclick="event.stopPropagation();notReady('Sửa template')">Sửa</button></td></tr>
+                <tr onclick="notReady('Sửa template')"><td>Email mời phỏng vấn</td><td>TL_HR_EmailMoiPhongVan_INT_1.0</td><td><button class="btn" onclick="event.stopPropagation();notReady('Sửa template')">Sửa</button></td></tr>
+                <tr onclick="notReady('Sửa template')"><td>Thư cảm ơn (CV chưa phù hợp)</td><td>TL_HR_ThuCamOn(CVChuaPhuHop)_INT_1.0</td><td><button class="btn" onclick="event.stopPropagation();notReady('Sửa template')">Sửa</button></td></tr>
+                <tr onclick="notReady('Sửa template')"><td>Thư cảm ơn (Rớt phỏng vấn)</td><td>TL_HR_ThuCamOn(RotPhongVan)_INT</td><td><button class="btn" onclick="event.stopPropagation();notReady('Sửa template')">Sửa</button></td></tr>
+                <tr onclick="notReady('Sửa template')"><td>Thư mời nhận việc (Offer)</td><td>TL_HR_OfferLetter_INT_1.0</td><td><button class="btn" onclick="event.stopPropagation();notReady('Sửa template')">Sửa</button></td></tr>
+                <tr onclick="notReady('Sửa template')"><td>Phiếu đồng ý sử dụng dữ liệu cá nhân</td><td>TL_ISMS_PhieuDongYSuDungDuLieuCaNhanCuaUngVien_INT_1.0</td><td><button class="btn" onclick="event.stopPropagation();notReady('Sửa template')">Sửa</button></td></tr>
+                <tr onclick="notReady('Sửa template')"><td>Phiếu thông tin cá nhân</td><td>TL_AC_PhieuThongTinCaNhan_PUB_1.0</td><td><button class="btn" onclick="event.stopPropagation();notReady('Sửa template')">Sửa</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="card">
+            <div class="card-h"><h3>Cấu hình SLA từng bước</h3></div>
+            <div class="tablecard">
+              <table class="dt">
+                <thead><tr><th>Bước</th><th>SLA</th></tr></thead>
+                <tbody>
+                  <tr onclick="notReady('Sửa SLA')"><td>Nhân viên tự đánh giá / hoàn thiện hồ sơ</td><td>3 ngày làm việc</td></tr>
+                  <tr onclick="notReady('Sửa SLA')"><td>TL/PM đánh giá phỏng vấn</td><td>3 ngày làm việc</td></tr>
+                  <tr onclick="notReady('Sửa SLA')"><td>HR tổng hợp & trình BGĐ</td><td>2 ngày làm việc</td></tr>
+                  <tr onclick="notReady('Sửa SLA')"><td>BGĐ phê duyệt</td><td>3 ngày làm việc</td></tr>
+                  <tr onclick="notReady('Sửa SLA')"><td>Nhắc lịch phỏng vấn</td><td>Trước 20 phút</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Người phỏng vấn thường trực</h3></div>
+            <div class="tablecard">
+              <table class="dt">
+                <thead><tr><th>Người phỏng vấn</th><th>Vai trò</th></tr></thead>
+                <tbody>
+                  <tr onclick="notReady('Sửa danh sách')"><td>Hoàng Văn Em</td><td>Team Leader — Kỹ thuật</td></tr>
+                  <tr onclick="notReady('Sửa danh sách')"><td>Đặng Văn Hải</td><td>Team Leader — Kinh doanh</td></tr>
+                  <tr onclick="notReady('Sửa danh sách')"><td>Lê Hoàng Cường</td><td>HR — Tuyển dụng</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+
+<!-- ================= CV VIEWER MODAL ================= -->
+<div class="modal-overlay" id="cv-modal-overlay" onclick="if(event.target===this)closeCvModal()">
+  <div class="cv-modal">
+    <button class="cv-modal-close" onclick="closeCvModal()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="cv-doc">
+      <div class="cv-paper" id="cv-paper"></div>
+    </div>
+    <div class="cv-side">
+      <h5>Mức độ phù hợp (Matching Score)</h5>
+      <div class="cv-score-big" id="cvm-score">88%</div>
+
+      <div class="cv-side-sec">
+        <h5>Kỹ năng đáp ứng</h5>
+        <div id="cvm-skills-ok"></div>
+      </div>
+      <div class="cv-side-sec">
+        <h5>Điều kiện chưa đáp ứng</h5>
+        <div id="cvm-skills-no"></div>
+      </div>
+      <div class="cv-side-sec">
+        <h5>Thông tin ứng tuyển</h5>
+        <div class="fgrid" style="grid-template-columns:1fr">
+          <div class="f"><label>Vị trí ứng tuyển</label><div id="cvm-role"></div></div>
+          <div class="f"><label>Ngày ứng tuyển</label><div id="cvm-applied"></div></div>
+          <div class="f"><label>Nguồn</label><div id="cvm-source"></div></div>
+          <div class="f"><label>Số năm kinh nghiệm</label><div id="cvm-exp"></div></div>
+          <div class="f" style="border-bottom:0"><label>Ngoại ngữ</label><div id="cvm-lang"></div></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="closeCvModal(); openCand(window.__cvSource)">Mở hồ sơ ứng viên đầy đủ →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function go(screen){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  history.replaceState(null,'', screen==='home' ? location.pathname : '#'+screen);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+if(location.hash==='#dash'||location.hash==='#recruit') go(location.hash.slice(1));
+
+function showPage(name, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const scope = btn ? btn.closest('.side') : document;
+  scope.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function openEmpPage(row){
+  const d=row.dataset;
+  document.getElementById('ep-name').textContent=d.name;
+  document.getElementById('ep-code').textContent=d.id;
+  document.getElementById('ep-dept').textContent=d.dept;
+  document.getElementById('ep-joined').textContent=d.joined;
+  document.getElementById('ep-official').textContent=d.official;
+  document.getElementById('ep-phone').textContent=d.phone;
+  document.getElementById('ep-email').textContent=d.email;
+  const av=document.getElementById('ep-av');
+  av.textContent=d.init;
+  av.className='ep-av '+d.color;
+
+  document.getElementById('f-code').textContent=d.id;
+  document.getElementById('f-fullname').textContent=d.name;
+  document.getElementById('f-phone').textContent=d.phone;
+  document.getElementById('f-email').textContent=d.email;
+  document.getElementById('f-dept').textContent=d.dept;
+  document.getElementById('f-title').textContent=d.title;
+  document.getElementById('f-joined').textContent=d.joined;
+  document.getElementById('f-official').textContent=d.official;
+  document.getElementById('f-status').textContent=d.status;
+
+  document.querySelectorAll('#page-emp-detail .acc').forEach(a=>a.classList.remove('open'));
+  document.getElementById('ep-sec-basic').classList.add('open');
+  document.querySelectorAll('#page-emp-detail .epnav-item').forEach(n=>n.classList.remove('on'));
+  document.querySelector('#page-emp-detail .epnav-item').classList.add('on');
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-emp-detail').classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function epJump(btn, secId){
+  const nav = btn.closest('.epnav');
+  nav.querySelectorAll('.epnav-item').forEach(n=>n.classList.remove('on'));
+  btn.classList.add('on');
+  const page = btn.closest('.page');
+  page.querySelectorAll('.acc').forEach(a=>a.classList.remove('open'));
+  const sec=document.getElementById(secId);
+  sec.classList.add('open');
+  sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function openCand(card){
+  const d=card.dataset;
+  document.getElementById('cd-name').textContent=d.name;
+  document.getElementById('cd-code').innerHTML=d.id+' · <span id="cd-status">'+d.status+'</span>';
+  document.getElementById('cd-role').textContent=d.role;
+  document.getElementById('cd-source').textContent=d.source;
+  document.getElementById('cd-applied').textContent=d.applied;
+  document.getElementById('cd-phone').textContent=d.phone;
+  document.getElementById('cd-email').textContent=d.email;
+  document.getElementById('cd-score').textContent=d.score+'%';
+  const av=document.getElementById('cd-av');
+  av.textContent=d.init;
+  av.className='ep-av '+d.color;
+
+  document.querySelectorAll('#page-candidate-detail .acc').forEach(a=>a.classList.remove('open'));
+  document.getElementById('cd-sec-info').classList.add('open');
+  document.querySelectorAll('#page-candidate-detail .epnav-item').forEach(n=>n.classList.remove('on'));
+  document.querySelector('#page-candidate-detail .epnav-item').classList.add('on');
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-candidate-detail').classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function setCandView(mode, btn){
+  document.querySelectorAll('#page-candidates .viewtab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('cv-table-view').style.display = mode==='table' ? '' : 'none';
+  document.getElementById('cv-kanban-view').style.display = mode==='kanban' ? '' : 'none';
+}
+
+function scoreColor(score){
+  if(score>=90) return 'var(--green)';
+  if(score>=75) return 'var(--ac-teal)';
+  if(score>=50) return 'var(--amber)';
+  return 'var(--red)';
+}
+
+function openCV(row){
+  window.__cvSource = row;
+  const d = row.dataset;
+  const okList = d.skillsok ? d.skillsok.split(',').filter(Boolean) : [];
+  const noList = d.skillsno ? d.skillsno.split(',').filter(Boolean) : [];
+  const color = scoreColor(+d.score);
+
+  document.getElementById('cvm-score').textContent = d.score+'%';
+  document.getElementById('cvm-score').style.color = color;
+  document.getElementById('cvm-role').textContent = d.role;
+  document.getElementById('cvm-applied').textContent = d.applied;
+  document.getElementById('cvm-source').textContent = d.source;
+  document.getElementById('cvm-exp').textContent = d.exp;
+  document.getElementById('cvm-lang').textContent = d.lang;
+  document.getElementById('cvm-skills-ok').innerHTML = okList.map(s=>'<span class="tag ok">'+s+'</span>').join('') || '<span style="font-size:11.5px;color:var(--ink-3)">—</span>';
+  document.getElementById('cvm-skills-no').innerHTML = noList.map(s=>'<span class="tag no">'+s+'</span>').join('') || '<span style="font-size:11.5px;color:var(--ink-3)">Không có</span>';
+
+  document.getElementById('cv-paper').innerHTML =
+    '<div class="cv-name">'+d.name+'</div>'+
+    '<div class="cv-role">Ứng tuyển: '+d.role+'</div>'+
+    '<div class="cv-contact">'+d.email+' · '+d.phone+' · Nguồn: '+d.source+'</div>'+
+    '<h4>Kinh nghiệm làm việc</h4>'+
+    '<p>'+d.exp+' kinh nghiệm liên quan đến vị trí <b>'+d.role+'</b>. Đã tham gia triển khai các dự án thực tế sử dụng những công nghệ/kỹ năng liệt kê dưới đây. (Nội dung chi tiết từng công việc — dữ liệu mẫu cho bản demo.)</p>'+
+    '<h4>Kỹ năng</h4>'+
+    '<ul class="cv-skill-list">'+okList.concat(noList).map(s=>'<li>'+s+'</li>').join('')+'</ul>'+
+    '<h4>Ngoại ngữ</h4><p>'+d.lang+'</p>'+
+    '<h4>Học vấn</h4><p>Đại học — chuyên ngành liên quan đến '+d.role+'. (Dữ liệu mẫu.)</p>';
+
+  document.getElementById('cv-modal-overlay').classList.add('show');
+}
+function closeCvModal(){
+  document.getElementById('cv-modal-overlay').classList.remove('show');
+}
+
+let t;
+function notReady(name){
+  const el=document.getElementById('toast');
+  el.textContent=name+' — phân hệ demo, chưa có trong bản này';
+  el.classList.add('show');
+  clearTimeout(t);
+  t=setTimeout(()=>el.classList.remove('show'),2200);
+}
+</script>
+</body>
+</html>
